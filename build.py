@@ -32,6 +32,8 @@ INSTAGRAM = "https://www.instagram.com/ginmotivationreview"
 ORG_NAME = "Gin Motivation Review"
 DEFAULT_DATE = "2026-11-29"          # datePublished/dateModified/uploadDate unless front matter says otherwise
 DESC_MAX = 160
+LOGO_SRC = Path("/Users/firegroup/task_home_lab/business/youtube-automation/channel-profile/avatar.png")
+LOGO_MAX, OG_W, OG_H, OG_Q, SITE_BG = 512, 1200, 630, 82, "#fbfaf7"
 AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một khoản hoa hồng nhỏ "
                         "nếu bạn mua, giá không đổi.)")
 
@@ -141,9 +143,70 @@ def jsonld(data):
     return f'<script type="application/ld+json">{txt}</script>'
 
 
+def logo_ld():
+    w, h = image_size("logo.png")
+    return {"@type": "ImageObject", "@id": BASE_URL + "#logo", "url": BASE_URL + "logo.png",
+            "contentUrl": BASE_URL + "logo.png", "width": w, "height": h}
+
+
 def org_ld():
     return {"@type": "Organization", "@id": BASE_URL + "#org", "name": ORG_NAME, "url": BASE_URL,
+            "logo": logo_ld(), "image": {"@id": BASE_URL + "#logo"},
             "sameAs": [YOUTUBE_CHANNEL, FACEBOOK, TIKTOK, INSTAGRAM]}
+
+
+def stale(out, src):
+    return not out.exists() or out.stat().st_mtime < src.stat().st_mtime
+
+
+def ensure_logo():
+    """docs/logo.png from the channel avatar, max LOGO_MAX px square side."""
+    out = DOCS / "logo.png"
+    if stale(out, LOGO_SRC):
+        from PIL import Image
+        with Image.open(LOGO_SRC) as im:
+            im = im.convert("RGBA") if im.mode in ("RGBA", "LA", "P") else im.convert("RGB")
+            if max(im.size) > LOGO_MAX:
+                im.thumbnail((LOGO_MAX, LOGO_MAX), Image.LANCZOS)
+            im.save(out, "PNG", optimize=True)
+    return "logo.png"
+
+
+def cover_crop(im, w, h):
+    from PIL import Image
+    sw, sh = im.size
+    scale = max(w / sw, h / sh)
+    im = im.resize((max(w, round(sw * scale)), max(h, round(sh * scale))), Image.LANCZOS)
+    # centred horizontally; portrait sources anchor 1/4 from the top so heads are not cut off
+    left = (im.width - w) // 2
+    top = (im.height - h) // 4 if sh > sw else (im.height - h) // 2
+    return im.crop((left, top, left + w, top + h))
+
+
+def ensure_og(web):
+    """1200x630 share image (centred cover crop of the card photo) at img/<slug>/og.jpg."""
+    src = DOCS / web
+    out = src.with_name("og.jpg")
+    if stale(out, src):
+        from PIL import Image
+        with Image.open(src) as im:
+            cover_crop(im.convert("RGB"), OG_W, OG_H).save(out, "JPEG", quality=OG_Q, optimize=True, progressive=True)
+    return str(out.relative_to(DOCS))
+
+
+def ensure_home_og():
+    """1200x630 share image for the home page: the logo centred on the site background colour."""
+    out, logo = DOCS / "img" / "og-home.jpg", DOCS / "logo.png"
+    if stale(out, logo):
+        from PIL import Image
+        canvas = Image.new("RGB", (OG_W, OG_H), SITE_BG)
+        with Image.open(logo) as im:
+            im = im.convert("RGBA")
+            side = min(OG_H - 130, im.width)
+            im = im.resize((side, side), Image.LANCZOS)
+            canvas.paste(im, ((OG_W - side) // 2, (OG_H - side) // 2), im)
+        canvas.save(out, "JPEG", quality=OG_Q, optimize=True, progressive=True)
+    return str(out.relative_to(DOCS))
 
 
 def image_size(web):
@@ -231,6 +294,7 @@ header.site{border-bottom:1px solid #e4e0d8;background:#fff}
 header.site .wrap{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:6px 18px;padding-top:14px;padding-bottom:12px}
 .brand{font:700 19px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;text-decoration:none;color:#1f1f1f}
 .brand span{color:#7a2e0e}
+.brand img{width:32px;height:32px;border-radius:50%;vertical-align:-8px;margin-right:9px}
 nav a{font:15px system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;margin-left:14px;text-decoration:none}
 nav a:first-child{margin-left:0}
 h1,h2,h3{font-family:system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;line-height:1.3;color:#141414}
@@ -321,11 +385,13 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
 {head_html}
+<link rel="icon" type="image/png" href="{root}logo.png">
+<link rel="apple-touch-icon" href="{root}logo.png">
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="{root}">Phim và đời thật <span>— Gin Motivation Review</span></a>
+<a class="brand" href="{root}"><img src="{root}logo.png" alt="" width="32" height="32">Phim và đời thật <span>— Gin Motivation Review</span></a>
 <nav><a href="{root}">Trang chủ</a><a href="{root}gioi-thieu/">Giới thiệu</a><a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a></nav>
 </div></header>
 <main class="wrap">
@@ -355,6 +421,7 @@ def prepare_images(art, credits):
         sys.exit(f"{art['slug']}: needs at least one image")
     art["image"] = imgs[0][0]
     art["thumb"] = ensure_thumb(art["image"])
+    art["og"] = ensure_og(art["image"])
 
 
 def card_html(a, root, eager=False, summary=True):
@@ -382,7 +449,7 @@ def article_ld(art):
     vid = art["video_id"]
     title = strip_inline(art["title"])
     pid, gname = art["group"]
-    org = {"@type": "Organization", "@id": BASE_URL + "#org", "name": ORG_NAME, "url": BASE_URL}
+    org = {"@type": "Organization", "@id": BASE_URL + "#org", "name": ORG_NAME, "url": BASE_URL, "logo": logo_ld()}
     video = {
         "@type": "VideoObject", "@id": url + "#video",
         "name": title, "description": art["description"],
@@ -397,7 +464,7 @@ def article_ld(art):
         "headline": title[:110], "description": art["description"], "inLanguage": "vi",
         "datePublished": art["date"], "dateModified": art["date"],
         "author": org, "publisher": org,
-        "image": [BASE_URL + art["thumb"]],
+        "image": [BASE_URL + art["og"]],
         "mainEntityOfPage": {"@type": "WebPage", "@id": url},
         "video": {"@id": url + "#video"},
     }
@@ -459,7 +526,7 @@ def render_article(art, arts, credits):
                 f'<meta property="article:modified_time" content="{art["date"]}">'
     return page(title=f"{strip_inline(art['title'])} | Gin Motivation Review",
                 description=art["description"], path=f"{slug}/", body="\n".join(parts),
-                root=root, og_image=art["thumb"], og_image_alt=strip_inline(art["title"]), og_type="article",
+                root=root, og_image=art["og"], og_image_alt=strip_inline(art["title"]), og_type="article",
                 ld=article_ld(art), extra_head=published)
 
 
@@ -483,14 +550,13 @@ def render_index(arts):
             out.append(card_html(arts[s], "", eager=first_card))
             first_card = False
         out.append("</div></section>")
-    first = arts[PLAYLISTS[0][2][0]]
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebSite", "@id": BASE_URL + "#website", "url": BASE_URL, "name": SITE_NAME,
          "description": SITE_DESC, "inLanguage": "vi", "publisher": {"@id": BASE_URL + "#org"}},
         org_ld(),
     ]}
     return page(title=SITE_NAME, description=SITE_DESC, path="", body="\n".join(out), root="",
-                og_image=first["image"], og_image_alt=SITE_NAME, ld=ld)
+                og_image=ensure_home_og(), og_image_alt=SITE_NAME, ld=ld)
 
 
 def render_404():
@@ -556,6 +622,7 @@ def main():
         a["group"] = next((pid, name) for pid, name, ss in PLAYLISTS if s in ss)
         arts[s] = a
     DOCS.mkdir(exist_ok=True)
+    ensure_logo()
     for a in arts.values():
         prepare_images(a, credits)
     for s, a in arts.items():
@@ -582,7 +649,7 @@ def main():
         + "".join(f"  <url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
         + "</urlset>\n", encoding="utf-8")
     # drop images no longer referenced
-    used = {a["image"] for a in arts.values()} | {a["thumb"] for a in arts.values()}
+    used = {a[k] for a in arts.values() for k in ("image", "thumb", "og")}
     used |= {f"img/{s}/{Path(b[1]).stem}.jpg" for s, a in arts.items() for b in a["blocks"] if b[0] == "img"}
     for f in (DOCS / "img").glob("*/*.jpg"):
         if str(f.relative_to(DOCS)) not in used:
