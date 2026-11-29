@@ -28,6 +28,10 @@ SITE_DESC = ("Bài viết tiếng Việt về những câu chuyện có thật �
 YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCP5FkT8KXHW6ImOF87FyB7g"
 TIKTOK = "https://www.tiktok.com/@ginmotivationreview"
 FACEBOOK = "https://www.facebook.com/ginmotivationreview"
+INSTAGRAM = "https://www.instagram.com/ginmotivationreview"
+ORG_NAME = "Gin Motivation Review"
+DEFAULT_DATE = "2026-11-29"          # datePublished/dateModified/uploadDate unless front matter says otherwise
+DESC_MAX = 160
 AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một khoản hoa hồng nhỏ "
                         "nếu bạn mua, giá không đổi.)")
 
@@ -104,6 +108,48 @@ def strip_inline(text):
 
 def esc(text):
     return html.escape(text, quote=True)
+
+
+def valid_date(value, where):
+    if not re.fullmatch(r"\d{4}-\d{2}-\d{2}", value or ""):
+        sys.exit(f"{where}: date must be YYYY-MM-DD, got {value!r}")
+    return value
+
+
+def vn_date(iso):
+    y, m, d = iso.split("-")
+    return f"{d}/{m}/{y}"
+
+
+def meta_description(text, limit=DESC_MAX):
+    """Whole sentences from text up to `limit` chars; a single over-long sentence is cut at a word."""
+    s = " ".join(strip_inline(text).split())
+    out = ""
+    for sent in re.split(r"(?<=[.?!])\s+", s):
+        cand = f"{out} {sent}".strip()
+        if len(cand) > limit:
+            break
+        out = cand
+    if not out:
+        out = s[:limit - 1].rsplit(" ", 1)[0].rstrip(",;:") + "…"
+    return out
+
+
+def jsonld(data):
+    """<script type=application/ld+json>; '</' escaped so the block can never close the script early."""
+    txt = json.dumps(data, ensure_ascii=False, separators=(",", ":")).replace("</", "<\\/")
+    return f'<script type="application/ld+json">{txt}</script>'
+
+
+def org_ld():
+    return {"@type": "Organization", "@id": BASE_URL + "#org", "name": ORG_NAME, "url": BASE_URL,
+            "sameAs": [YOUTUBE_CHANNEL, FACEBOOK, TIKTOK, INSTAGRAM]}
+
+
+def image_size(web):
+    from PIL import Image
+    with Image.open(DOCS / web) as im:
+        return im.size
 
 
 # ------------------------------------------------------------------- images --
@@ -212,6 +258,11 @@ figcaption .credit{display:block;font-size:12.5px;color:#777;word-break:break-wo
 .card .txt{padding:10px 12px 12px}
 .card h3{font-size:16.5px;color:#7a2e0e}
 .card p{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
+.updated{font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#777;margin:-4px 0 10px}
+.crumbs{font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#777;margin:18px 0 0}
+.crumbs a{color:#777}
+.more{margin-top:36px}
+.more .cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 footer.site{margin-top:48px;border-top:1px solid #e4e0d8;background:#fff;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
 footer.site .wrap{padding-top:18px;padding-bottom:26px}
 footer.site a{margin-right:14px}
@@ -219,10 +270,49 @@ footer.site a{margin-right:14px}
 """
 
 
-def page(*, title, description, path, body, root, og_image=None, og_type="website"):
+SEEN_TITLES, SEEN_DESCS = {}, {}
+
+
+def page(*, title, description, path, body, root, og_image=None, og_image_alt="", og_type="website",
+         ld=None, extra_head="", noindex=False):
     """path: URL path relative to site root ('' for home, 'slug/' for an article)."""
+    if len(description) > DESC_MAX:
+        sys.exit(f"{path or '/'}: meta description longer than {DESC_MAX} chars")
+    for seen, val, what in ((SEEN_TITLES, title, "title"), (SEEN_DESCS, description, "description")):
+        if val in seen and seen[val] != path:
+            sys.exit(f"duplicate {what} on {path!r} and {seen[val]!r}: {val}")
+        seen[val] = path
     url = BASE_URL + path
-    og_img = f'\n<meta property="og:image" content="{esc(BASE_URL + og_image)}">' if og_image else ""
+    head = []
+    if noindex:
+        head.append('<meta name="robots" content="noindex">')
+    else:
+        head.append(f'<link rel="canonical" href="{esc(url)}">')
+    head += [f'<meta property="og:site_name" content="{esc(SITE_NAME)}">',
+             '<meta property="og:locale" content="vi_VN">',
+             f'<meta property="og:type" content="{og_type}">',
+             f'<meta property="og:title" content="{esc(title)}">',
+             f'<meta property="og:description" content="{esc(description)}">']
+    if not noindex:
+        head.append(f'<meta property="og:url" content="{esc(url)}">')
+    if og_image:
+        w, h = image_size(og_image)
+        head += [f'<meta property="og:image" content="{esc(BASE_URL + og_image)}">',
+                 '<meta property="og:image:type" content="image/jpeg">',
+                 f'<meta property="og:image:width" content="{w}">',
+                 f'<meta property="og:image:height" content="{h}">']
+        if og_image_alt:
+            head.append(f'<meta property="og:image:alt" content="{esc(og_image_alt)}">')
+    head += ['<meta name="twitter:card" content="summary_large_image">',
+             f'<meta name="twitter:title" content="{esc(title)}">',
+             f'<meta name="twitter:description" content="{esc(description)}">']
+    if og_image:
+        head.append(f'<meta name="twitter:image" content="{esc(BASE_URL + og_image)}">')
+    if extra_head:
+        head.append(extra_head)
+    if ld:
+        head.append(jsonld(ld))
+    head_html = "\n".join(head)
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -230,14 +320,7 @@ def page(*, title, description, path, body, root, og_image=None, og_type="websit
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{esc(title)}</title>
 <meta name="description" content="{esc(description)}">
-<link rel="canonical" href="{esc(url)}">
-<meta property="og:site_name" content="{esc(SITE_NAME)}">
-<meta property="og:locale" content="vi_VN">
-<meta property="og:type" content="{og_type}">
-<meta property="og:title" content="{esc(title)}">
-<meta property="og:description" content="{esc(description)}">
-<meta property="og:url" content="{esc(url)}">{og_img}
-<meta name="twitter:card" content="summary_large_image">
+{head_html}
 <link rel="stylesheet" href="{root}style.css">
 </head>
 <body>
@@ -252,7 +335,8 @@ def page(*, title, description, path, body, root, og_image=None, og_type="websit
 <p>Theo dõi Gin Motivation Review:
 <a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a>
 <a href="{TIKTOK}" rel="noopener">TikTok</a>
-<a href="{FACEBOOK}" rel="noopener">Facebook</a></p>
+<a href="{FACEBOOK}" rel="noopener">Facebook</a>
+<a href="{INSTAGRAM}" rel="noopener">Instagram</a></p>
 <p>Ảnh tư liệu thuộc phạm vi công cộng hoặc giấy phép Creative Commons (ghi nguồn dưới từng ảnh). Không sử dụng cảnh phim hay áp phích phim. <a href="{root}gioi-thieu/">Giới thiệu và công bố</a></p>
 </div></footer>
 </body>
@@ -264,9 +348,77 @@ def word_count(art):
     return sum(len(strip_inline(b[1]).split()) for b in art["blocks"] if b[0] == "p") + len(art["summary"].split())
 
 
-def render_article(art, credits):
+def prepare_images(art, credits):
+    """Import/resolve every image of an article; sets art['image'] (first image) and art['thumb'] (card)."""
+    imgs = [ensure_image(art["slug"], b[1], credits) for b in art["blocks"] if b[0] == "img"]
+    if not imgs:
+        sys.exit(f"{art['slug']}: needs at least one image")
+    art["image"] = imgs[0][0]
+    art["thumb"] = ensure_thumb(art["image"])
+
+
+def card_html(a, root, eager=False, summary=True):
+    tw, th = image_size(a["thumb"])
+    load = 'fetchpriority="high"' if eager else 'loading="lazy"'
+    txt = f'<p>{esc(short_summary(a["summary"]))}</p>' if summary else ""
+    return (f'<div class="card"><a href="{root}{a["slug"]}/"><img src="{root}{a["thumb"]}" '
+            f'alt="{esc(strip_inline(a["title"]))}" {load} decoding="async" width="{tw}" height="{th}">'
+            f'<div class="txt"><h3>{inline(a["title"])}</h3>{txt}</div></a></div>')
+
+
+def related(art, arts, n=3):
+    """n other articles: same group first (in reading order after this one), then other groups."""
+    order = [s for _, _, ss in PLAYLISTS for s in ss]
+    group = next(ss for _, _, ss in PLAYLISTS if art["slug"] in ss)
+    i = group.index(art["slug"])
+    same = group[i + 1:] + group[:i]
+    j = order.index(art["slug"])
+    rest = [s for s in order[j + 1:] + order[:j] if s not in group]
+    return [arts[s] for s in (same + rest)[:n]]
+
+
+def article_ld(art):
+    url = BASE_URL + art["slug"] + "/"
+    vid = art["video_id"]
+    title = strip_inline(art["title"])
+    pid, gname = art["group"]
+    org = {"@type": "Organization", "@id": BASE_URL + "#org", "name": ORG_NAME, "url": BASE_URL}
+    video = {
+        "@type": "VideoObject", "@id": url + "#video",
+        "name": title, "description": art["description"],
+        "thumbnailUrl": [f"https://i.ytimg.com/vi/{vid}/hqdefault.jpg"],
+        "uploadDate": art["uploaded"],
+        "embedUrl": f"https://www.youtube-nocookie.com/embed/{vid}",
+        "contentUrl": f"https://www.youtube.com/watch?v={vid}",
+        "inLanguage": "vi", "publisher": org,
+    }
+    article = {
+        "@type": "Article", "@id": url + "#article",
+        "headline": title[:110], "description": art["description"], "inLanguage": "vi",
+        "datePublished": art["date"], "dateModified": art["date"],
+        "author": org, "publisher": org,
+        "image": [BASE_URL + art["thumb"]],
+        "mainEntityOfPage": {"@type": "WebPage", "@id": url},
+        "video": {"@id": url + "#video"},
+    }
+    crumbs = {
+        "@type": "BreadcrumbList", "@id": url + "#breadcrumb",
+        "itemListElement": [
+            {"@type": "ListItem", "position": 1, "name": "Trang chủ", "item": BASE_URL},
+            {"@type": "ListItem", "position": 2, "name": gname, "item": f"{BASE_URL}#{pid}"},
+            {"@type": "ListItem", "position": 3, "name": title, "item": url},
+        ],
+    }
+    return {"@context": "https://schema.org", "@graph": [article, video, crumbs, org_ld()]}
+
+
+def render_article(art, arts, credits):
     slug, root = art["slug"], "../"
-    parts = [f"<article>\n<h1>{inline(art['title'])}</h1>",
+    pid, gname = art["group"]
+    parts = [f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}">Trang chủ</a> › '
+             f'<a href="{root}#{pid}">{esc(gname)}</a></nav>',
+             f"<article>\n<h1>{inline(art['title'])}</h1>",
+             f'<p class="updated">Cập nhật: <time datetime="{art["date"]}">{vn_date(art["date"])}</time></p>',
              f'<p class="lead">{inline(art["summary"])}</p>']
     if art.get("film"):
         parts.append(f'<p class="film">{inline(art["film"])}</p>')
@@ -276,7 +428,7 @@ def render_article(art, credits):
         f'title="{esc(strip_inline(art["title"]))} (video YouTube)" loading="lazy" '
         f'allow="accelerometer; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share" '
         f'referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe></div>')
-    first_img = None
+    first = True
     for b in art["blocks"]:
         if b[0] == "h2":
             parts.append(f"<h2>{inline(b[1])}</h2>")
@@ -284,9 +436,11 @@ def render_article(art, credits):
             parts.append(f"<p>{inline(b[1])}</p>")
         else:
             web, c = ensure_image(slug, b[1], credits)
-            first_img = first_img or web
+            w, h = image_size(web)
+            load = "" if first else ' loading="lazy"'
+            first = False
             parts.append(
-                f'<figure><img src="{root}{web}" alt="{esc(strip_inline(b[2]))}" loading="lazy" decoding="async">'
+                f'<figure><img src="{root}{web}" alt="{esc(strip_inline(b[2]))}" width="{w}" height="{h}"{load} decoding="async">'
                 f'<figcaption>{inline(b[2])}<span class="credit">{credit_html(c)}</span></figcaption></figure>')
     if art.get("affiliate_url"):
         parts.append(
@@ -297,13 +451,16 @@ def render_article(art, credits):
     parts.append(f'<section class="sources"><h2>Nguồn tham khảo</h2><ul>{srcs}</ul></section>')
     parts.append('<p class="note">Bài viết có tiết lộ nội dung phim. Ảnh trong bài là ảnh tư liệu hoặc ảnh minh hoạ, '
                  'không phải cảnh trong phim. Video trên YouTube dùng giọng đọc tổng hợp (TTS).</p>')
-    parts.append(f'<p><a href="{root}">← Tất cả bài viết</a></p>\n</article>')
-    if not first_img:
-        sys.exit(f"{slug}: needs at least one image")
-    art["thumb"], art["image"] = ensure_thumb(first_img), first_img
+    parts.append("</article>")
+    cards = "".join(card_html(r, root, summary=False) for r in related(art, arts))
+    parts.append(f'<section class="more"><h2>Đọc tiếp</h2><div class="cards">{cards}</div></section>')
+    parts.append(f'<p><a href="{root}">← Tất cả bài viết</a></p>')
+    published = f'<meta property="article:published_time" content="{art["date"]}">\n' \
+                f'<meta property="article:modified_time" content="{art["date"]}">'
     return page(title=f"{strip_inline(art['title'])} | Gin Motivation Review",
                 description=art["description"], path=f"{slug}/", body="\n".join(parts),
-                root=root, og_image=first_img, og_type="article")
+                root=root, og_image=art["thumb"], og_image_alt=strip_inline(art["title"]), og_type="article",
+                ld=article_ld(art), extra_head=published)
 
 
 def short_summary(s, limit=150):
@@ -319,17 +476,35 @@ def render_index(arts):
            '<p class="lead">Những câu chuyện có thật đằng sau các bộ phim: điều gì là thật, điều gì được '
            'điện ảnh kịch tính hoá, và bài học còn lại. Mỗi bài đi kèm video trên kênh YouTube '
            'Gin Motivation Review.</p>']
+    first_card = True
     for pid, name, slugs in PLAYLISTS:
         out.append(f'<section id="{pid}"><h2>{esc(name)}</h2><div class="cards">')
         for s in slugs:
-            a = arts[s]
-            out.append(f'<div class="card"><a href="{s}/"><img src="{a["thumb"]}" alt="" loading="lazy" '
-                       f'width="{THUMB_W}" height="{THUMB_W * 2 // 3}"><div class="txt"><h3>{inline(a["title"])}</h3>'
-                       f'<p>{esc(short_summary(a["summary"]))}</p></div></a></div>')
+            out.append(card_html(arts[s], "", eager=first_card))
+            first_card = False
         out.append("</div></section>")
     first = arts[PLAYLISTS[0][2][0]]
+    ld = {"@context": "https://schema.org", "@graph": [
+        {"@type": "WebSite", "@id": BASE_URL + "#website", "url": BASE_URL, "name": SITE_NAME,
+         "description": SITE_DESC, "inLanguage": "vi", "publisher": {"@id": BASE_URL + "#org"}},
+        org_ld(),
+    ]}
     return page(title=SITE_NAME, description=SITE_DESC, path="", body="\n".join(out), root="",
-                og_image=first["image"])
+                og_image=first["image"], og_image_alt=SITE_NAME, ld=ld)
+
+
+def render_404():
+    groups = "".join(f'<li><a href="/#{pid}">{esc(name)}</a> ({len(ss)} bài)</li>' for pid, name, ss in PLAYLISTS)
+    body = f"""<h1>Không tìm thấy trang</h1>
+<p class="lead">Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
+<p><a href="/">← Về trang chủ Phim và đời thật</a></p>
+<h2>Các chủ đề</h2>
+<ul>{groups}</ul>
+<p>Hoặc xem video trên <a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Gin Motivation Review</a>.</p>"""
+    # GitHub Pages serves this file at any missing URL, so links must be root-absolute.
+    return page(title=f"Không tìm thấy trang | {SITE_NAME}",
+                description="Trang không tồn tại. Quay về trang chủ Phim và đời thật hoặc chọn một chủ đề.",
+                path="404.html", body=body, root="/", noindex=True)
 
 
 def render_about():
@@ -375,12 +550,17 @@ def main():
         for k in ("title", "video_id", "summary"):
             if not a.get(k):
                 sys.exit(f"{p}: missing '{k}'")
-        a.setdefault("description", short_summary(a["summary"], 155))
+        a["description"] = meta_description(a.get("description") or a["summary"])
+        a["date"] = valid_date(a.get("date") or DEFAULT_DATE, f"{p} date")
+        a["uploaded"] = valid_date(a.get("uploaded") or DEFAULT_DATE, f"{p} uploaded")
+        a["group"] = next((pid, name) for pid, name, ss in PLAYLISTS if s in ss)
         arts[s] = a
     DOCS.mkdir(exist_ok=True)
+    for a in arts.values():
+        prepare_images(a, credits)
     for s, a in arts.items():
         (DOCS / s).mkdir(exist_ok=True)
-        (DOCS / s / "index.html").write_text(render_article(a, credits), encoding="utf-8")
+        (DOCS / s / "index.html").write_text(render_article(a, arts, credits), encoding="utf-8")
         print(f"{s:22} {word_count(a):5d} words  {sum(1 for b in a['blocks'] if b[0] == 'img')} images")
     used_keys = {f"{s}/{b[1]}" for s, a in arts.items() for b in a["blocks"] if b[0] == "img"}
     credits = {k: v for k, v in credits.items() if k in used_keys}
@@ -388,16 +568,19 @@ def main():
     (DOCS / "index.html").write_text(render_index(arts), encoding="utf-8")
     (DOCS / "gioi-thieu").mkdir(exist_ok=True)
     (DOCS / "gioi-thieu" / "index.html").write_text(render_about(), encoding="utf-8")
+    (DOCS / "404.html").write_text(render_404(), encoding="utf-8")
     (DOCS / "style.css").write_text(CSS, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
     host = BASE_URL.split("//", 1)[1].strip("/")
     if "PLACEHOLDER" not in host and "github.io" not in host:
         (DOCS / "CNAME").write_text(host + "\n", encoding="utf-8")  # GitHub Pages custom domain
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8")
-    urls = [""] + [f"{s}/" for s in slugs] + ["gioi-thieu/"]
+    newest = max(a["date"] for a in arts.values())
+    urls = [("", newest)] + [(f"{s}/", arts[s]["date"]) for s in slugs] + [("gioi-thieu/", DEFAULT_DATE)]
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
-        + "".join(f"  <url><loc>{esc(BASE_URL + u)}</loc></url>\n" for u in urls) + "</urlset>\n", encoding="utf-8")
+        + "".join(f"  <url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
+        + "</urlset>\n", encoding="utf-8")
     # drop images no longer referenced
     used = {a["image"] for a in arts.values()} | {a["thumb"] for a in arts.values()}
     used |= {f"img/{s}/{Path(b[1]).stem}.jpg" for s, a in arts.items() for b in a["blocks"] if b[0] == "img"}
@@ -415,7 +598,9 @@ if __name__ == "__main__":
 # title: Tiêu đề bài
 # video_id: YouTube ID
 # summary: Đoạn mở đầu (cũng dùng cho thẻ ở trang chủ)
-# description: (tuỳ chọn) meta description; mặc định là câu đầu của summary
+# description: (tuỳ chọn) meta description; mặc định là các câu đầu của summary (≤160 ký tự)
+# date: (tuỳ chọn) YYYY-MM-DD, ngày cập nhật bài (datePublished/dateModified, sitemap lastmod)
+# uploaded: (tuỳ chọn) YYYY-MM-DD, ngày đăng video YouTube (VideoObject.uploadDate)
 # film: (tuỳ chọn) dòng thông tin phim
 # affiliate_url: (tuỳ chọn)
 # affiliate_label: (tuỳ chọn)

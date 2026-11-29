@@ -35,6 +35,11 @@ figcaption .credit{display:block;font-size:12.5px;color:#777;word-break:break-wo
 .card .txt{padding:10px 12px 12px}
 .card h3{font-size:16.5px;color:#7a2e0e}
 .card p{margin:0;font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
+.updated{font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#777;margin:-4px 0 10px}
+.crumbs{font:13.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#777;margin:18px 0 0}
+.crumbs a{color:#777}
+.more{margin-top:36px}
+.more .cards{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 footer.site{margin-top:48px;border-top:1px solid #e4e0d8;background:#fff;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
 footer.site .wrap{padding-top:18px;padding-bottom:26px}
 footer.site a{margin-right:14px}
