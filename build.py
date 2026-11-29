@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 # ---------------------------------------------------------------- settings --
-BASE_URL = "https://phim.gindevops.io.vn/"
+BASE_URL = "https://phimvadoithat.com/"
 
 SITE_NAME = "Phim và đời thật — Gin Motivation Review"
 SITE_DESC = ("Bài viết tiếng Việt về những câu chuyện có thật đằng sau các bộ phim: "
