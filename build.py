@@ -20,7 +20,7 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 # ---------------------------------------------------------------- settings --
-BASE_URL = "https://BASEURL_PLACEHOLDER/"   # change to the real site URL (keep trailing /)
+BASE_URL = "https://phim.gindevops.io.vn/"
 
 SITE_NAME = "Phim và đời thật — Gin Motivation Review"
 SITE_DESC = ("Bài viết tiếng Việt về những câu chuyện có thật đằng sau các bộ phim: "
@@ -390,6 +390,9 @@ def main():
     (DOCS / "gioi-thieu" / "index.html").write_text(render_about(), encoding="utf-8")
     (DOCS / "style.css").write_text(CSS, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
+    host = BASE_URL.split("//", 1)[1].strip("/")
+    if "PLACEHOLDER" not in host and "github.io" not in host:
+        (DOCS / "CNAME").write_text(host + "\n", encoding="utf-8")  # GitHub Pages custom domain
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8")
     urls = [""] + [f"{s}/" for s in slugs] + ["gioi-thieu/"]
     (DOCS / "sitemap.xml").write_text(

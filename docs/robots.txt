@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://BASEURL_PLACEHOLDER/sitemap.xml
+Sitemap: https://phim.gindevops.io.vn/sitemap.xml
