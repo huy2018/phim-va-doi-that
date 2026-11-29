@@ -44,7 +44,7 @@ PLAYLISTS = [
      ["imitation-game", "ramanujan", "theory-of-everything", "radioactive"]),
     ("nguoi-thuong", "Người thường làm điều phi thường",
      ["hacksaw-ridge", "sully", "gandhi", "unbroken", "lincoln", "hershey"]),
-    ("chau-a", "Châu Á có thật", ["hachi", "thirteen-lives"]),
+    ("chau-a", "Châu Á có thật", ["hachi", "thirteen-lives", "the-last-emperor", "the-impossible"]),
 ]
 
 ROOT = Path(__file__).resolve().parent
