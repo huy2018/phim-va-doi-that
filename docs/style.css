@@ -1,6 +1,6 @@
 *{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
-body{margin:0;background:#fbfaf7;color:#1f1f1f;font:18px/1.7 Georgia,"Times New Roman",Times,serif}
+body{margin:0;background:#fbfaf7;color:#1f1f1f;font:18px/1.7 system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,"Noto Sans",sans-serif}
 a{color:#7a2e0e}
 a:hover{color:#b04a17}
 .wrap{max-width:720px;margin:0 auto;padding:0 18px}
