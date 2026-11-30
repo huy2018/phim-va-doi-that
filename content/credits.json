@@ -1,4 +1,32 @@
 {
+ "air/aj1-0.jpg": {
+  "author": "Smithsonian Institute",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:1985_Air_Jordan_1s.jpg",
+  "title": "1985 Air Jordan 1s.jpg"
+ },
+ "air/aj1-1.jpg": {
+  "author": "Smithsonian Institute",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:1985_Air_Jordan_1s_signature.jpg",
+  "title": "1985 Air Jordan 1s signature.jpg"
+ },
+ "air/bowerman-1.jpg": {
+  "author": "University of Oregon",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Bill_Bowerman.jpg",
+  "title": "Bill Bowerman.jpg"
+ },
+ "air/mj-college-0.jpg": {
+  "author": "Duke Chronicle",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan,_Duke_Chronicle_1982-11-29.jpg",
+  "title": "Michael Jordan, Duke Chronicle 1982-11-29.jpg"
+ },
  "apollo-11/aldrin-0.jpg": {
   "author": "Neil A. Armstrong",
   "license": "Public domain",
@@ -390,6 +418,34 @@
   "license_url": null,
   "source": "https://commons.wikimedia.org/wiki/File:C.B._Sullenberger,_U.S._Representative_(cropped).jpg",
   "title": "C.B. Sullenberger, U.S. Representative (cropped).jpg"
+ },
+ "the-founder/desplaines-0.jpg": {
+  "author": "Carol M. Highsmith",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:McDonald%27s_store_-1_located_west_of_Chicago,_Illinois_LCCN2011631143.tif",
+  "title": "McDonald's store -1 located west of Chicago, Illinois LCCN2011631143.tif"
+ },
+ "the-founder/downey-1.jpg": {
+  "author": "Northwalker",
+  "license": "CC0",
+  "license_url": "http://creativecommons.org/publicdomain/zero/1.0/deed.en",
+  "source": "https://commons.wikimedia.org/wiki/File:Historic_Downey_McDonalds_and_Museum.jpg",
+  "title": "Historic Downey McDonalds and Museum.jpg"
+ },
+ "the-founder/kroc-0.jpg": {
+  "author": "Unknown authorUnknown author",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Ray_Kroc_1976.jpg",
+  "title": "Ray Kroc 1976.jpg"
+ },
+ "the-founder/sanbern-0.jpg": {
+  "author": "Jeremy Thompson from Los Angeles, California",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:San_Bernardino_(50670319657).jpg",
+  "title": "San Bernardino (50670319657).jpg"
  },
  "the-impossible/khaolak-0.jpg": {
   "author": "ASTER: NASA/GSFC/METI/ERSDAC/JAROS, U.S./Japan ASTER Science Team; SRTM: NASA/JPL/NGA",

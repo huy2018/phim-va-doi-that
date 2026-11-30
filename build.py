@@ -38,6 +38,7 @@ AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một kho�
                         "nếu bạn mua, giá không đổi.)")
 
 PLAYLISTS = [
+    ("kinh-doanh", "Phim kinh doanh và đời thật", ["air", "the-founder"]),
     ("khong-gian", "Không gian có thật",
      ["october-sky", "the-right-stuff", "hidden-figures", "first-man", "apollo-13", "apollo-11"]),
     ("thien-tai", "Thiên tài khoa học có thật",
