@@ -48,7 +48,7 @@ Louis và Phillips giữ đầu óc tỉnh táo bằng cách tả cho nhau nghe 
 
 Thoát khỏi biển, hai người bị quân Nhật bắt. Louis bị đưa đến một trại thẩm vấn bí mật, nơi tù binh không được báo cho Hội Chữ thập đỏ. Không có tin tức gì, năm 1944, quân đội Mỹ tuyên bố anh đã tử trận.
 
-Ở các trại Omori và Naoetsu, một cai ngục tên Watanabe, biệt danh "Con Chim", đặc biệt nhắm vào anh, một cựu vận động viên Olympic. Anh bị đánh đập và làm nhục suốt nhiều tháng. Tháng 8 năm 1945, chiến tranh kết thúc, và "người đã chết" trở về nhà.
+Ở các trại Omori và Naoetsu, một cai ngục tên Watanabe, biệt danh "Con Chim", đặc biệt nhắm vào anh, một cựu vận động viên Olympic. Anh bị đánh đập và làm nhục suốt nhiều tháng. Tháng 8 năm 1945, chiến tranh kết thúc. Tháng 10, "người đã chết" trở về nhà.
 
 ![Tù binh Đồng minh ở trại Omori gần Tokyo nhận đồ tiếp tế, 30/8/1945 · ảnh tư liệu NARA](pow-0.jpg)
 
