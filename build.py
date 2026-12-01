@@ -38,13 +38,15 @@ AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một kho�
                         "nếu bạn mua, giá không đổi.)")
 
 PLAYLISTS = [
-    ("kinh-doanh", "Phim kinh doanh và đời thật", ["air", "the-founder"]),
+    ("kinh-doanh", "Phim kinh doanh và đời thật", ["air", "the-founder", "tetris", "the-social-network", "catch-me-if-you-can"]),
     ("khong-gian", "Không gian có thật",
      ["october-sky", "the-right-stuff", "hidden-figures", "first-man", "apollo-13", "apollo-11"]),
     ("thien-tai", "Thiên tài khoa học có thật",
-     ["imitation-game", "ramanujan", "theory-of-everything", "radioactive"]),
+     ["imitation-game", "ramanujan", "theory-of-everything", "radioactive", "oppenheimer"]),
     ("nguoi-thuong", "Người thường làm điều phi thường",
      ["hacksaw-ridge", "sully", "gandhi", "unbroken", "lincoln", "hershey"]),
+    ("lich-su", "Lịch sử và đời thật", ["titanic"]),
+    ("am-nhac", "Âm nhạc và đời thật", ["bohemian-rhapsody", "amadeus"]),
     ("chau-a", "Châu Á có thật", ["hachi", "thirteen-lives", "the-last-emperor", "the-impossible"]),
 ]
 

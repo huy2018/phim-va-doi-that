@@ -27,6 +27,27 @@
   "source": "https://commons.wikimedia.org/wiki/File:Michael_Jordan,_Duke_Chronicle_1982-11-29.jpg",
   "title": "Michael Jordan, Duke Chronicle 1982-11-29.jpg"
  },
+ "amadeus/beethoven-0.jpg": {
+  "author": "Joseph Karl Stieler",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Joseph_Karl_Stieler%27s_Beethoven_mit_dem_Manuskript_der_Missa_solemnis.jpg",
+  "title": "Joseph Karl Stieler's Beethoven mit dem Manuskript der Missa solemnis.jpg"
+ },
+ "amadeus/requiem-autograph-0.jpg": {
+  "author": "Unknown",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:K626_Requiem_Mozart.jpg",
+  "title": "K626 Requiem Mozart.jpg"
+ },
+ "amadeus/salieri-mahler-0.jpg": {
+  "author": "Joseph Willibrord Mähler",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Antonio_Salieri_painted_by_Joseph_Willibrord_M%C3%A4hler.jpg",
+  "title": "Antonio Salieri painted by Joseph Willibrord Mähler.jpg"
+ },
  "apollo-11/aldrin-0.jpg": {
   "author": "Neil A. Armstrong",
   "license": "Public domain",
@@ -82,6 +103,41 @@
   "license_url": "https://www.nasa.gov/nasa-brand-center/images-and-media/",
   "source": "https://images.nasa.gov/details/S70-35471",
   "title": "View of Mission Control Center during Apollo 13 splashdown"
+ },
+ "bohemian-rhapsody/freddie-1977-0.jpg": {
+  "author": "Carl Lender (Flickr: CLender)",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/43547797@N00/257193818",
+  "title": "Queen - Freddie Mercury"
+ },
+ "bohemian-rhapsody/montreux-statue-1.jpg": {
+  "author": "Sjaak Kempe",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/22991060@N04/4980351768",
+  "title": "20100824 232 Montreux (Freddie Mercury)"
+ },
+ "bohemian-rhapsody/rockfield-vane-1.jpg": {
+  "author": "kitmasterbloke",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/58415659@N00/53719506607",
+  "title": "Old stable block at Rockfield"
+ },
+ "catch-me-if-you-can/abagnale-2007-0.jpg": {
+  "author": "Marcus JB",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Frank_Abagnale.jpg",
+  "title": "Frank Abagnale.jpg"
+ },
+ "catch-me-if-you-can/orly-0.jpg": {
+  "author": "HZ",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:OrlyAirport_-1965.jpg",
+  "title": "OrlyAirport -1965.jpg"
  },
  "first-man/footprint-0.jpg": {
   "author": "NASA JSC",
@@ -335,6 +391,27 @@
   "source": "https://commons.wikimedia.org/wiki/File:Launch_of_Jupiter_C_with_Explorer_1.jpg",
   "title": "Launch of Jupiter C with Explorer 1.jpg"
  },
+ "oppenheimer/gadget-0.jpg": {
+  "author": "Unknown Manhattan Project photographer(s)",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Trinity_Hoisting_Gadget_TR-384.jpg",
+  "title": "Trinity Hoisting Gadget TR-384.jpg"
+ },
+ "oppenheimer/opp-badge-0.jpg": {
+  "author": "United States Army",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:J._R._Oppenheimer_Los_Alamos_ID.jpg",
+  "title": "J. R. Oppenheimer Los Alamos ID.jpg"
+ },
+ "oppenheimer/strauss-1.jpg": {
+  "author": "NARA photograph",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Eisenhower_and_Strauss.jpg",
+  "title": "Eisenhower and Strauss.jpg"
+ },
  "radioactive/marie-1.jpg": {
   "author": "Nobel foundation",
   "license": "Public domain",
@@ -418,6 +495,27 @@
   "license_url": null,
   "source": "https://commons.wikimedia.org/wiki/File:C.B._Sullenberger,_U.S._Representative_(cropped).jpg",
   "title": "C.B. Sullenberger, U.S. Representative (cropped).jpg"
+ },
+ "tetris/gameboy-3.jpg": {
+  "author": "Michel Ngilen from Des Moines, United States",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Gameboy_Original_shipped_with_Tetris.jpg",
+  "title": "Gameboy Original shipped with Tetris.jpg"
+ },
+ "tetris/nes-board-0.jpg": {
+  "author": "Evan-Amos",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Nintendo-NES-Tetris-Cartridge-Board.jpg",
+  "title": "Nintendo-NES-Tetris-Cartridge-Board.jpg"
+ },
+ "tetris/rogers-ctwc-1.jpg": {
+  "author": "Al Pavangkanan from Van Nuys, USA",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Henk_Rogers_%26_Al_Pavangkanan.jpg",
+  "title": "Henk Rogers & Al Pavangkanan.jpg"
  },
  "the-founder/desplaines-0.jpg": {
   "author": "Carol M. Highsmith",
@@ -531,6 +629,27 @@
   "source": "https://commons.wikimedia.org/wiki/File:Chuck_Yeager_X-1_(color).jpg",
   "title": "Chuck Yeager X-1 (color).jpg"
  },
+ "the-social-network/ov-paloalto-0.jpg": {
+  "author": "antony_mayfield",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0/",
+  "source": "https://www.flickr.com/photos/31433424@N00/2480879578",
+  "title": "Facebook Offices, Palo Alto"
+ },
+ "the-social-network/winklevoss-2008-0.jpg": {
+  "author": "Johnnyroee.",
+  "license": "CC BY 3.0",
+  "license_url": "https://creativecommons.org/licenses/by/3.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Cameron_Winklevoss_at_the_2008_Beijing_Olympics_-_20080817.jpg",
+  "title": "Cameron Winklevoss at the 2008 Beijing Olympics - 20080817.jpg"
+ },
+ "the-social-network/zuck-2005-1.jpg": {
+  "author": "Elaine Chan and Priscilla Chan",
+  "license": "CC BY 2.5",
+  "license_url": "https://creativecommons.org/licenses/by/2.5",
+  "source": "https://commons.wikimedia.org/wiki/File:MarkZuckerberg.jpg",
+  "title": "MarkZuckerberg.jpg"
+ },
  "theory-of-everything/blackhole-0.jpg": {
   "author": "Event Horizon Telescope",
   "license": "CC BY 4.0",
@@ -586,6 +705,27 @@
   "license_url": "https://creativecommons.org/licenses/by/3.0",
   "source": "https://commons.wikimedia.org/wiki/File:Foot_survey_above_Tham_Luang.jpg",
   "title": "Foot survey above Tham Luang.jpg"
+ },
+ "titanic/hartley-0.jpg": {
+  "author": "Tim Green from Bradford",
+  "license": "CC BY 2.0",
+  "license_url": "https://creativecommons.org/licenses/by/2.0",
+  "source": "https://commons.wikimedia.org/wiki/File:Memorial_to_Wallace_Hartley,_the_bandleader_of_the_Titanic_(5919193583).jpg",
+  "title": "Memorial to Wallace Hartley, the bandleader of the Titanic (5919193583).jpg"
+ },
+ "titanic/iceberg-0.jpg": {
+  "author": "The chief steward of the liner Prinz Adalbert",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:Titanic_iceberg.jpg",
+  "title": "Titanic iceberg.jpg"
+ },
+ "titanic/ship-southampton-0.jpg": {
+  "author": "Francis Godolphin Osbourne Stuart",
+  "license": "Public domain",
+  "license_url": null,
+  "source": "https://commons.wikimedia.org/wiki/File:RMS_Titanic_3.jpg",
+  "title": "RMS Titanic 3.jpg"
  },
  "unbroken/pow-0.jpg": {
   "author": "Unknown authorUnknown author or not provided",
