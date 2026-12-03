@@ -44,8 +44,8 @@ PLAYLISTS = [
     ("thien-tai", "Thiên tài khoa học có thật",
      ["imitation-game", "ramanujan", "theory-of-everything", "radioactive", "oppenheimer"]),
     ("nguoi-thuong", "Người thường làm điều phi thường",
-     ["hacksaw-ridge", "sully", "gandhi", "unbroken", "lincoln", "hershey", "rush", "escape-from-alcatraz"]),
-    ("lich-su", "Lịch sử và đời thật", ["titanic", "schindlers-list", "the-kings-speech", "dunkirk", "the-great-escape"]),
+     ["the-aviator", "race", "hacksaw-ridge", "sully", "gandhi", "unbroken", "lincoln", "hershey", "rush", "escape-from-alcatraz"]),
+    ("lich-su", "Lịch sử và đời thật", ["darkest-hour", "titanic", "schindlers-list", "the-kings-speech", "dunkirk", "the-great-escape"]),
     ("am-nhac", "Âm nhạc và đời thật", ["bohemian-rhapsody", "amadeus"]),
     ("chau-a", "Châu Á có thật", ["hachi", "thirteen-lives", "the-last-emperor", "the-impossible"]),
 ]
