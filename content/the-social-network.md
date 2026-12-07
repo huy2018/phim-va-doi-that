@@ -3,6 +3,8 @@ title: The Social Network — Facebook ra đời ở Harvard và ai thật sự 
 video_id: sYMLcyfcbfQ
 summary: Người bạn trả tiền máy chủ cho Facebook những ngày đầu từng bị pha loãng cổ phần xuống dưới mười phần trăm.
 film: Bài viết về phim *The Social Network (2010)*.
+affiliate_url: https://s.shopee.vn/7VIYanme8R
+affiliate_label: "Những bộ óc tỷ đô: Mark Zuckerberg" (Bizbooks)
 sources:
 - The Harvard Crimson, 'Hundreds Register for New Facebook Website' (9/2/2004), 'Zuckerberg suite 10 years later' (2014).
 - Business Insider: tài liệu về cổ phần Eduardo Saverin; hồ sơ Facebook xin lên sàn (2012), theo nguồn dẫn trong kịch bản.
