@@ -3,6 +3,8 @@ title: Amadeus — Salieri có đầu độc Mozart? Tin đồn và tư liệu
 video_id: g1aop0PUF8k
 summary: Một bộ phim đoạt tám giải Oscar để nhạc sĩ Salieri tự nhận đã giết Mozart vì ghen tị.
 film: Bài viết về phim *Amadeus (1984)*.
+affiliate_url: https://s.shopee.vn/5VXUAHCH6H
+affiliate_label: "Wolfgang Amadeus Mozart là ai?" (Bộ sách Chân dung những người làm thay đổi thế giới, Alpha Books)
 sources:
 - Phim Amadeus (1984) và cơ sở dữ liệu giải Oscar của Viện Hàn lâm.
 - Tư liệu về Mozart, Antonio Salieri, Requiem và vở kịch Amadeus (Wikipedia cùng nguồn trích dẫn).
