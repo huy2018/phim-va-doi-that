@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build the static blog "Phim và đời thật — Gin Motivation Review" into docs/.
+"""Build the static blog "Phim và Đời Thật" into docs/.
 
 Stdlib + Pillow only. Usage:  python3 build.py
 
@@ -22,17 +22,17 @@ from urllib.parse import urlparse
 # ---------------------------------------------------------------- settings --
 BASE_URL = "https://phimvadoithat.com/"
 
-SITE_NAME = "Phim và đời thật — Gin Motivation Review"
+SITE_NAME = "Phim và Đời Thật"
 SITE_DESC = ("Bài viết tiếng Việt về những câu chuyện có thật đằng sau các bộ phim: "
              "không gian, thiên tài khoa học, người thường làm điều phi thường.")
 YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCP5FkT8KXHW6ImOF87FyB7g"
 TIKTOK = "https://www.tiktok.com/@ginmotivationreview"
 FACEBOOK = "https://www.facebook.com/ginmotivationreview"
 INSTAGRAM = "https://www.instagram.com/ginmotivationreview"
-ORG_NAME = "Gin Motivation Review"
+ORG_NAME = "Phim và Đời Thật"
 DEFAULT_DATE = "2026-11-29"          # datePublished/dateModified/uploadDate unless front matter says otherwise
 DESC_MAX = 160
-LOGO_SRC = Path("/Users/firegroup/task_home_lab/business/youtube-automation/channel-profile/avatar.png")
+LOGO_SRC = Path("/Users/firegroup/task_home_lab/business/youtube-automation/channel-profile/rebrand-20261207/avatar.png")  # PĐ brand kit (rename 7/12)
 LOGO_MAX, OG_W, OG_H, OG_Q, SITE_BG = 512, 1200, 630, 82, "#fbfaf7"
 AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một khoản hoa hồng nhỏ "
                         "nếu bạn mua, giá không đổi.)")
@@ -394,14 +394,14 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
 </head>
 <body>
 <header class="site"><div class="wrap">
-<a class="brand" href="{root}"><img src="{root}logo.png" alt="" width="32" height="32">Phim và đời thật <span>— Gin Motivation Review</span></a>
+<a class="brand" href="{root}"><img src="{root}logo.png" alt="" width="32" height="32">Phim và Đời Thật</a>
 <nav><a href="{root}">Trang chủ</a><a href="{root}gioi-thieu/">Giới thiệu</a><a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a></nav>
 </div></header>
 <main class="wrap">
 {body}
 </main>
 <footer class="site"><div class="wrap">
-<p>Theo dõi Gin Motivation Review:
+<p>Theo dõi Phim và Đời Thật:
 <a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a>
 <a href="{TIKTOK}" rel="noopener">TikTok</a>
 <a href="{FACEBOOK}" rel="noopener">Facebook</a>
@@ -529,7 +529,7 @@ def render_article(art, arts, credits):
     parts.append(f'<p><a href="{root}">← Tất cả bài viết</a></p>')
     published = f'<meta property="article:published_time" content="{art["date"]}">\n' \
                 f'<meta property="article:modified_time" content="{art["date"]}">'
-    return page(title=f"{strip_inline(art['title'])} | Gin Motivation Review",
+    return page(title=f"{strip_inline(art['title'])} | Phim và Đời Thật",
                 description=art["description"], path=f"{slug}/", body="\n".join(parts),
                 root=root, og_image=art["og"], og_image_alt=strip_inline(art["title"]), og_type="article",
                 ld=article_ld(art), extra_head=published)
@@ -544,10 +544,10 @@ def short_summary(s, limit=150):
 
 
 def render_index(arts):
-    out = [f"<h1>Phim và đời thật</h1>",
+    out = [f"<h1>Phim và Đời Thật</h1>",
            '<p class="lead">Những câu chuyện có thật đằng sau các bộ phim: điều gì là thật, điều gì được '
            'điện ảnh kịch tính hoá, và bài học còn lại. Mỗi bài đi kèm video trên kênh YouTube '
-           'Gin Motivation Review.</p>']
+           'Phim và Đời Thật.</p>']
     first_card = True
     for pid, name, slugs in PLAYLISTS:
         out.append(f'<section id="{pid}"><h2>{esc(name)}</h2><div class="cards">')
@@ -568,20 +568,20 @@ def render_404():
     groups = "".join(f'<li><a href="/#{pid}">{esc(name)}</a> ({len(ss)} bài)</li>' for pid, name, ss in PLAYLISTS)
     body = f"""<h1>Không tìm thấy trang</h1>
 <p class="lead">Trang bạn tìm không tồn tại hoặc đã được chuyển đi.</p>
-<p><a href="/">← Về trang chủ Phim và đời thật</a></p>
+<p><a href="/">← Về trang chủ Phim và Đời Thật</a></p>
 <h2>Các chủ đề</h2>
 <ul>{groups}</ul>
-<p>Hoặc xem video trên <a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Gin Motivation Review</a>.</p>"""
+<p>Hoặc xem video trên <a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Phim và Đời Thật</a>.</p>"""
     # GitHub Pages serves this file at any missing URL, so links must be root-absolute.
     return page(title=f"Không tìm thấy trang | {SITE_NAME}",
-                description="Trang không tồn tại. Quay về trang chủ Phim và đời thật hoặc chọn một chủ đề.",
+                description="Trang không tồn tại. Quay về trang chủ Phim và Đời Thật hoặc chọn một chủ đề.",
                 path="404.html", body=body, root="/", noindex=True)
 
 
 def render_about():
     body = f"""<h1>Giới thiệu</h1>
-<p class="lead"><strong>Phim và đời thật</strong> là trang bài viết của kênh YouTube
-<a href="{YOUTUBE_CHANNEL}" rel="noopener">Gin Motivation Review</a>.</p>
+<p class="lead"><strong>Phim và Đời Thật</strong> là trang bài viết của kênh YouTube
+<a href="{YOUTUBE_CHANNEL}" rel="noopener">Phim và Đời Thật</a>.</p>
 <h2>Kênh làm gì</h2>
 <p>Mỗi video kể lại câu chuyện có thật đằng sau một bộ phim: những sứ mệnh không gian, các thiên tài khoa học,
 những người bình thường làm điều phi thường. Chúng tôi tách bạch điều đã xảy ra ngoài đời với điều bộ phim
@@ -602,9 +602,9 @@ trang nhận một khoản hoa hồng nhỏ, giá bạn trả không đổi. Cá
 chế độ bảo mật nâng cao của YouTube (youtube-nocookie.com).</p>
 <h2>Liên hệ</h2>
 <p>Góp ý, đính chính hoặc đề xuất phim: hãy để lại bình luận trên
-<a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Gin Motivation Review</a>.</p>"""
+<a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Phim và Đời Thật</a>.</p>"""
     return page(title=f"Giới thiệu | {SITE_NAME}",
-                description="Kênh Gin Motivation Review làm gì, nguồn ảnh, giọng đọc tổng hợp và công bố liên kết tiếp thị.",
+                description="Kênh Phim và Đời Thật làm gì, nguồn ảnh, giọng đọc tổng hợp và công bố liên kết tiếp thị.",
                 path="gioi-thieu/", body=body, root="../")
 
 
