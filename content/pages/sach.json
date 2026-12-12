@@ -1,0 +1,206 @@
+{
+  "title": "Sách hay từ phim: Hachiko, Stephen Hawking, Marie Curie | Phim và Đời Thật",
+  "description": "Sách hay từ phim: gợi ý sách về Hachiko, sách Stephen Hawking, Marie Curie, Churchill, Nike, McDonald's... sau mỗi bài phim và đời thật.",
+  "intro": "Mỗi bài phim và đời thật trên kênh đều để lại một câu hỏi: ngoài đời thì sao? Đây là những cuốn sách hay từ phim mà chúng tôi chọn đi kèm, từ sách về Hachiko, sách Stephen Hawking đến tiểu sử Marie Curie, Churchill hay chuyện thương hiệu Nike, McDonald's. Mỗi sách có liên kết về bài viết và video gốc để bạn xem lại câu chuyện trước khi đọc.",
+  "disclosure": "Link tiếp thị liên kết: kênh nhận hoa hồng nhỏ, giá không đổi.",
+  "items": [
+    {
+      "film_slug": "hachi",
+      "film_title": "Hachi: A Dog's Tale (2009)",
+      "book_title": "Hachiko – Chú chó đợi chờ (minh hoạ màu)",
+      "author": "Lluis Prats",
+      "publisher": "NXB Kim Đồng",
+      "why": "Sau bộ phim và bài viết về chú chó Akita đợi chủ (chuyện thật ở ga Shibuya), đây là cuốn sách thiếu nhi kể lại câu chuyện Hachiko, hợp để đọc cùng con.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/5fqhDEH61o"
+        },
+        {
+          "label": "Kim Đồng",
+          "url": "https://shorten.asia/kBny7Y9f"
+        }
+      ],
+      "blog_url": "/hachi/",
+      "youtube_id": "Hytg3gsNI9o"
+    },
+    {
+      "film_slug": "theory-of-everything",
+      "film_title": "The Theory of Everything (2014)",
+      "book_title": "Lược sử thời gian (tái bản 2022)",
+      "author": "Stephen Hawking",
+      "publisher": "NXB Trẻ",
+      "why": "Phim kể về cuộc đời Stephen Hawking; cuốn sách ông viết năm 1988 cho độc giả phổ thông là nơi đọc chính ý tưởng của ông về vũ trụ.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/3VmCdHCIex"
+        },
+        {
+          "label": "Tiki",
+          "url": "https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtbHVvYy1zdS10aG9pLWdpYW4tc3RlcGhlbi1oYXdraW5nLXAxODc4Mjc0NDUuaHRtbA%3D%3D"
+        }
+      ],
+      "blog_url": "/theory-of-everything/",
+      "youtube_id": "m25JgfyzeXs"
+    },
+    {
+      "film_slug": "radioactive",
+      "film_title": "Radioactive (2019)",
+      "book_title": "Danh nhân thế giới: Marie Curie",
+      "author": "",
+      "publisher": "NXB Kim Đồng",
+      "why": "Sau câu chuyện về Marie Curie và cái giá của khám phá, đây là cuốn truyện tranh tiểu sử cho thiếu nhi về bà, trong bộ Danh nhân thế giới.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/1W18FdA6HI"
+        },
+        {
+          "label": "Kim Đồng",
+          "url": "https://shorten.asia/e4rN6dk8"
+        }
+      ],
+      "blog_url": "/radioactive/",
+      "youtube_id": "UIsFGlpR_is"
+    },
+    {
+      "film_slug": "lincoln",
+      "film_title": "Lincoln (2012)",
+      "book_title": "Danh nhân thế giới: Lincoln",
+      "author": "",
+      "publisher": "NXB Kim Đồng",
+      "why": "Phim chỉ kể một giai đoạn ngắn về Tu chính án thứ mười ba; cuốn truyện tranh thiếu nhi này (cùng bộ Danh nhân thế giới) kể cả cuộc đời Abraham Lincoln.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/1gKYRxzJCP"
+        }
+      ],
+      "blog_url": "/lincoln/",
+      "youtube_id": "BXeJlDSevVI"
+    },
+    {
+      "film_slug": "first-man",
+      "film_title": "First Man (2018)",
+      "book_title": "Neil Armstrong là ai? (bộ sách Chân dung những người làm thay đổi thế giới)",
+      "author": "",
+      "publisher": "",
+      "why": "Nếu bạn muốn biết thêm về người đặt chân đầu tiên lên Mặt Trăng sau khi xem phim, đây là cuốn tiểu sử viết cho bạn đọc nhỏ tuổi.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/9pgGB0KCPu"
+        },
+        {
+          "label": "Tiki",
+          "url": "https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2JvLXNhY2gtY2hhbi1kdW5nLW5laWwtYXJtc3Ryb25nLWxhLWFpLXRhaS1iYW4tMjAyMi1wMTk4ODk4OTYyLmh0bWw%3D"
+        }
+      ],
+      "blog_url": "/first-man/",
+      "youtube_id": "ZwZ1pdW7Ukk"
+    },
+    {
+      "film_slug": "air",
+      "film_title": "Air (2023)",
+      "book_title": "Gã nghiện giày – Tự truyện của nhà sáng lập Nike",
+      "author": "Phil Knight",
+      "publisher": "NXB Trẻ",
+      "why": "Phim kể chuyện Nike ký hợp đồng với Michael Jordan; cuốn sách này là hồi ký của người sáng lập Nike, kể về chặng đường lập nên hãng.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/qlSuPxwG2"
+        },
+        {
+          "label": "Tiki",
+          "url": "https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2dhLW5naGllbi1naWF5LXR1LXRydXllbi1jdWEtbmhhLXNhbmctbGFwLW5pa2UtcDI0NTc4NzE4Ny5odG1s"
+        }
+      ],
+      "blog_url": "/air/",
+      "youtube_id": "MiYtGubU6LI"
+    },
+    {
+      "film_slug": "the-founder",
+      "film_title": "The Founder (2016)",
+      "book_title": "Lịch sử Mái vòm vàng McDonald's",
+      "author": "John F. Love",
+      "publisher": "",
+      "why": "Sau câu chuyện anh em McDonald và Ray Kroc, đây là cuốn sách về lịch sử thương hiệu McDonald's cho ai muốn tìm hiểu thêm.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/3qP4TxLArR"
+        },
+        {
+          "label": "Tiki",
+          "url": "https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtbGljaC1zdS1tYWktdm9tLXZhbmctbWNkb25hbGQtcy1wMjE0OTUyNy5odG1s"
+        }
+      ],
+      "blog_url": "/the-founder/",
+      "youtube_id": "WsML0r9pqrw"
+    },
+    {
+      "film_slug": "darkest-hour",
+      "film_title": "Darkest Hour (2017)",
+      "book_title": "Who? Chuyện kể về danh nhân thế giới: Winston Churchill",
+      "author": "",
+      "publisher": "NXB Kim Đồng",
+      "why": "Phim xoay quanh những ngày đầu làm thủ tướng của Churchill; đây là cuốn sách thiếu nhi kể về cả cuộc đời ông.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/1qeBnWNc35"
+        },
+        {
+          "label": "Tiki",
+          "url": "https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtd2hvLWNodXllbi1rZS12ZS1kYW5oLW5oYW4tdGhlLWdpb2ktd2luc3Rvbi1jaHVyY2hpbGwtcDI3MDc4OTAxMS5odG1s"
+        }
+      ],
+      "blog_url": "/darkest-hour/",
+      "youtube_id": "akvCQGgXaO4"
+    },
+    {
+      "film_slug": "amadeus",
+      "film_title": "Amadeus (1984)",
+      "book_title": "Wolfgang Amadeus Mozart là ai?",
+      "author": "",
+      "publisher": "Alpha Books / NXB Dân Trí",
+      "why": "Phim là tác phẩm hư cấu nhiều chi tiết; muốn biết Mozart ngoài đời là ai, đây là cuốn tiểu sử ngắn, dễ đọc, viết cho bạn đọc nhỏ tuổi.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/5VXUAHCH6H"
+        }
+      ],
+      "blog_url": "/amadeus/",
+      "youtube_id": "g1aop0PUF8k"
+    },
+    {
+      "film_slug": "the-social-network",
+      "film_title": "The Social Network (2010)",
+      "book_title": "Những bộ óc tỷ đô: Mark Zuckerberg",
+      "author": "",
+      "publisher": "Bizbooks / NXB Hồng Đức",
+      "why": "Sau câu chuyện Facebook ra đời ở Harvard, đây là cuốn sách về Mark Zuckerberg trong bộ Những bộ óc tỷ đô.",
+      "cover": null,
+      "links": [
+        {
+          "label": "Shopee",
+          "url": "https://s.shopee.vn/7VIYanme8R"
+        }
+      ],
+      "blog_url": "/the-social-network/",
+      "youtube_id": "sYMLcyfcbfQ"
+    }
+  ]
+}
