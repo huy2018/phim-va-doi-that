@@ -9,12 +9,19 @@ looked up in docs/img/<slug>/; if missing there they are imported once from
 MEDIA_ROOT/<media dir>/images/ (resized to max 1200 px wide, JPEG q80), and the
 credit taken from that folder's assets.json is stored in content/credits.json.
 Only public-domain / CC0 / CC BY licences are accepted.
+
+Extra pages (format at the bottom): content/pages/<slug>.md -> /<slug>/ (e.g. /dich-vu-video/)
+and content/pages/sach.json -> /sach/. Demo videos for [[video: name]] are copied from
+DEMO_ROOT/<name>/<name>.mp4 into docs/video/ with a poster frame (needs ffmpeg).
 """
+import datetime
 import html
+import io
 import json
 import os
 import re
 import shutil
+import subprocess
 import sys
 from pathlib import Path
 from urllib.parse import urlparse
@@ -27,8 +34,11 @@ SITE_DESC = ("Bài viết tiếng Việt về những câu chuyện có thật �
              "không gian, thiên tài khoa học, người thường làm điều phi thường.")
 YOUTUBE_CHANNEL = "https://www.youtube.com/channel/UCP5FkT8KXHW6ImOF87FyB7g"
 TIKTOK = "https://www.tiktok.com/@ginmotivationreview"
-FACEBOOK = "https://www.facebook.com/ginmotivationreview"
-INSTAGRAM = "https://www.instagram.com/ginmotivationreview"
+FB_PAGE = IG_USER = "ginmotivationreview"   # public handles; the 7/12 rename kept them (repo README)
+FACEBOOK = f"https://www.facebook.com/{FB_PAGE}"
+INSTAGRAM = f"https://www.instagram.com/{IG_USER}"
+MESSENGER = f"https://m.me/{FB_PAGE}"     # Page inbox
+IG_DM = f"https://ig.me/m/{IG_USER}"      # Instagram DM
 ORG_NAME = "Phim và Đời Thật"
 DEFAULT_DATE = "2026-11-29"          # datePublished/dateModified/uploadDate unless front matter says otherwise
 DESC_MAX = 160
@@ -57,6 +67,12 @@ CREDITS_FILE = CONTENT / "credits.json"
 MEDIA_ROOT = Path("/Users/firegroup/task_home_lab/business/youtube-90-day/local-media/original")
 MEDIA_DIR_ALIAS = {"october-sky": "october-sky-2"}   # long-video photos live in the Short folder
 MAX_W, THUMB_W, JPEG_Q = 1200, 480, 80
+PAGES = CONTENT / "pages"
+DEMO_ROOT = Path("/Users/firegroup/task_home_lab/business/side-income/demo")
+DEMO_VIDEOS = ("hachiko", "ga-nghien-giay")   # own demos only; client videos need written permission
+POSTER_T, POSTER_W, COVER_W = 1.5, 540, 360   # poster frame time (s) and widths (px)
+MENU = {"sach": ("Sách", "Sách hay từ phim"), "dich-vu-video": (None, "Dịch vụ làm video")}  # (nav, footer)
+EXTRA_LINKS = []                              # (path, nav label|None, footer label); set by main()
 
 ALLOWED_LICENCE = re.compile(r"^(public domain.*|pdm.*|cc0.*|cc by \d(\.\d)?( [a-z]{2})?)$", re.I)
 
@@ -67,7 +83,7 @@ def licence_ok(lic):
 
 
 # ------------------------------------------------------------------ parsing --
-def parse_article(path):
+def front_matter(path):
     """Front matter between '---' lines: 'key: value' and 'key:' followed by '- item' lines."""
     text = path.read_text(encoding="utf-8")
     m = re.match(r"---\n(.*?)\n---\n(.*)", text, re.S)
@@ -84,9 +100,14 @@ def parse_article(path):
             key, val = line.split(":", 1)
             key, val = key.strip(), val.strip()
             meta[key] = val if val else []
+    return meta, m.group(2)
+
+
+def parse_article(path):
+    meta, body = front_matter(path)
     meta["slug"] = path.stem
     blocks = []                      # ("h2", text) / ("p", text) / ("img", file, caption)
-    for chunk in re.split(r"\n\s*\n", m.group(2).strip()):
+    for chunk in re.split(r"\n\s*\n", body.strip()):
         chunk = chunk.strip()
         im = re.fullmatch(r"!\[(.*?)\]\((.+?)\)", chunk)
         if chunk.startswith("## "):
@@ -97,6 +118,71 @@ def parse_article(path):
             blocks.append(("p", " ".join(chunk.split())))
     meta["blocks"] = blocks
     return meta
+
+
+def line_kind(line):
+    if line.startswith("## "):
+        return "h2"
+    if line.startswith("- "):
+        return "ul"
+    if re.match(r"\d+\.\s", line):
+        return "ol"
+    if line.startswith("|"):
+        return "table"
+    if line.startswith("[["):
+        return "marker"
+    return "p"
+
+
+def parse_table(rows, where):
+    cells = [[c.strip() for c in r.strip().strip("|").split("|")] for r in rows]
+    if len(cells) < 3 or not all(re.fullmatch(r":?-{3,}:?", c) for c in cells[1]):
+        sys.exit(f"{where}: a table needs a header row, a |---| row and at least one data row")
+    head, body = cells[0], cells[2:]
+    if any(len(r) != len(head) for r in body):
+        sys.exit(f"{where}: table rows must have {len(head)} cells")
+    return head, body
+
+
+def page_blocks(body, where):
+    """Page Markdown subset -> [("h2"|"p", text) | ("ul"|"ol", [items]) | ("table", (head, rows))
+    | ("video", name) | ("contact",)]. A text line right after a list item continues that item."""
+    blocks = []
+    for chunk in re.split(r"\n\s*\n", body.strip()):
+        cur = None
+        for line in (l.strip() for l in chunk.splitlines()):
+            if not line:
+                continue
+            k = line_kind(line)
+            if k == "p" and cur and cur[0] in ("ul", "ol"):
+                cur[1][-1] += " " + line
+            elif k in ("p", "ul", "ol", "table") and cur and cur[0] == k:
+                cur[1].append(line)
+            else:
+                cur = [k, [line]]
+                blocks.append(cur)
+    out = []
+    for k, lines in blocks:
+        if k == "h2":
+            out.append(("h2", lines[0][3:].strip()))
+        elif k == "p":
+            out.append(("p", " ".join(lines)))
+        elif k == "ul":
+            out.append(("ul", [l[2:].strip() for l in lines]))
+        elif k == "ol":
+            out.append(("ol", [re.sub(r"^\d+\.\s+", "", l) for l in lines]))
+        elif k == "table":
+            out.append(("table", parse_table(lines, where)))
+        else:
+            for l in lines:
+                mv = re.fullmatch(r"\[\[video:\s*([a-z0-9-]+)\s*\]\]", l)
+                if mv:
+                    out.append(("video", mv.group(1)))
+                elif l == "[[contact]]":
+                    out.append(("contact",))
+                else:
+                    sys.exit(f"{where}: unknown marker {l!r} (use [[video: name]] or [[contact]])")
+    return out
 
 
 def inline(text):
@@ -333,7 +419,32 @@ figcaption .credit{display:block;font-size:12.5px;color:#777;word-break:break-wo
 footer.site{margin-top:48px;border-top:1px solid #e4e0d8;background:#fff;font:14px/1.6 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#555}
 footer.site .wrap{padding-top:18px;padding-bottom:26px}
 footer.site a{margin-right:14px}
-@media (max-width:520px){body{font-size:17px}h1{font-size:25px}h2{font-size:20px}.lead{font-size:18px}}
+main li{margin-bottom:5px}
+.tbl{overflow-x:auto;margin:18px 0}
+table{border-collapse:collapse;width:100%;background:#fff;font:15.5px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+th,td{border:1px solid #e4e0d8;padding:8px 10px;text-align:left;vertical-align:top}
+th{background:#f4efe7}
+td.num{text-align:right}
+.vids{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 22px;margin:22px 0}
+.vid{flex:0 1 300px;margin:0}
+.vid video{display:block;width:100%;height:auto;aspect-ratio:9/16;background:#000;border-radius:8px}
+.cta{margin:18px 0}
+.btn{display:inline-block;margin:0 8px 8px 0;padding:10px 18px;border-radius:999px;border:1.5px solid #7a2e0e;background:#7a2e0e;color:#fff;text-decoration:none;font:600 15.5px/1.3 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif}
+.btn:hover{background:#b04a17;border-color:#b04a17;color:#fff}
+.btn.alt{background:#fff;color:#7a2e0e}
+.btn.alt:hover{background:#fff6ec;color:#7a2e0e}
+.aff{border-left:4px solid #b04a17;background:#fff6ec;padding:10px 14px;font:600 15px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#5c2409}
+.book{display:grid;grid-template-columns:120px 1fr;gap:18px;background:#fff;border:1px solid #e4e0d8;border-radius:6px;padding:16px;margin:20px 0}
+.book h2{margin:0 0 4px;font-size:20px}
+.book p{margin:6px 0}
+.book .by,.book .from{font:14px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#666}
+.book .disc{font:13px/1.5 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;color:#8a5a3c;margin-top:0}
+.book .btn{padding:8px 16px;font-size:15px}
+.cover{display:block;width:100%;height:auto;aspect-ratio:2/3;object-fit:cover;border-radius:4px;background:#eee}
+.cover.txt{display:flex;align-items:center;justify-content:center;text-align:center;padding:10px;background:linear-gradient(160deg,#7a2e0e,#3b1607);color:#fff6ec;font:600 14px/1.35 system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;overflow:hidden}
+@media (max-width:520px){body{font-size:17px}h1{font-size:25px}h2{font-size:20px}.lead{font-size:18px}
+table{font-size:14.5px}th,td{padding:6px 7px}
+.book{grid-template-columns:84px 1fr;gap:12px;padding:12px}.book h2{font-size:18px}.cover.txt{font-size:11.5px;padding:6px}}
 """
 
 
@@ -380,6 +491,9 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
     if ld:
         head.append(jsonld(ld))
     head_html = "\n".join(head)
+    nav_x = "".join(f'<a href="{root}{p}">{esc(n)}</a>' for p, n, _ in EXTRA_LINKS if n)
+    foot_x = "".join(f'\n<a href="{root}{p}">{esc(f)}</a>' for p, _, f in EXTRA_LINKS)
+    foot_x = f"\n<p>{foot_x.lstrip()}</p>" if foot_x else ""
     return f"""<!DOCTYPE html>
 <html lang="vi">
 <head>
@@ -395,7 +509,7 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
 <body>
 <header class="site"><div class="wrap">
 <a class="brand" href="{root}"><img src="{root}logo.png" alt="" width="32" height="32">Phim và Đời Thật</a>
-<nav><a href="{root}">Trang chủ</a><a href="{root}gioi-thieu/">Giới thiệu</a><a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a></nav>
+<nav><a href="{root}">Trang chủ</a>{nav_x}<a href="{root}gioi-thieu/">Giới thiệu</a><a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a></nav>
 </div></header>
 <main class="wrap">
 {body}
@@ -405,7 +519,7 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
 <a href="{YOUTUBE_CHANNEL}" rel="noopener">YouTube</a>
 <a href="{TIKTOK}" rel="noopener">TikTok</a>
 <a href="{FACEBOOK}" rel="noopener">Facebook</a>
-<a href="{INSTAGRAM}" rel="noopener">Instagram</a></p>
+<a href="{INSTAGRAM}" rel="noopener">Instagram</a></p>{foot_x}
 <p>Ảnh tư liệu thuộc phạm vi công cộng hoặc giấy phép Creative Commons (ghi nguồn dưới từng ảnh). Không sử dụng cảnh phim hay áp phích phim. <a href="{root}gioi-thieu/">Giới thiệu và công bố</a></p>
 </div></footer>
 </body>
@@ -518,7 +632,9 @@ def render_article(art, arts, credits):
             f'rel="sponsored nofollow noopener" target="_blank">{inline(art["affiliate_label"])}</a></p>'
             + (f'<p><a href="{esc(art["affiliate2_url"])}" rel="sponsored nofollow noopener" target="_blank">'
                f'{inline(art["affiliate2_label"])}</a></p>' if art.get("affiliate2_url") else "") +
-            f'<p class="disc">{esc(AFFILIATE_DISCLOSURE)}</p></aside>')
+            f'<p class="disc">{esc(AFFILIATE_DISCLOSURE)}</p>'
+            + (f'<p><a href="{root}sach/">Xem thêm sách hay từ phim →</a></p>' if art.get("in_sach") else "")
+            + '</aside>')
     srcs = "".join(f"<li>{inline(s)}</li>" for s in art.get("sources", []))
     parts.append(f'<section class="sources"><h2>Nguồn tham khảo</h2><ul>{srcs}</ul></section>')
     parts.append('<p class="note">Bài viết có tiết lộ nội dung phim. Ảnh trong bài là ảnh tư liệu hoặc ảnh minh hoạ, '
@@ -608,6 +724,227 @@ chế độ bảo mật nâng cao của YouTube (youtube-nocookie.com).</p>
                 path="gioi-thieu/", body=body, root="../")
 
 
+# -------------------------------------------------------------- extra pages --
+def file_date(path):
+    return datetime.date.fromtimestamp(path.stat().st_mtime).isoformat()
+
+
+def ensure_demo_video(name, where):
+    """docs/video/<name>.mp4 (copied as-is) + <name>.jpg poster; returns both paths relative to docs."""
+    if name not in DEMO_VIDEOS:
+        sys.exit(f"{where}: [[video: {name}]] is not an approved demo video {DEMO_VIDEOS}")
+    src = DEMO_ROOT / name / f"{name}.mp4"
+    if not src.exists():
+        sys.exit(f"{where}: missing {src}")
+    out_dir = DOCS / "video"
+    out_dir.mkdir(exist_ok=True)
+    mp4, jpg = out_dir / f"{name}.mp4", out_dir / f"{name}.jpg"
+    if stale(mp4, src):
+        shutil.copy2(src, mp4)
+    if stale(jpg, src):
+        from PIL import Image
+        png = subprocess.run(["ffmpeg", "-v", "error", "-ss", str(POSTER_T), "-i", str(src), "-frames:v", "1",
+                              "-f", "image2pipe", "-vcodec", "png", "-"], check=True, capture_output=True).stdout
+        with Image.open(io.BytesIO(png)) as im:
+            im = im.convert("RGB")
+            im = im.resize((POSTER_W, round(im.height * POSTER_W / im.width)), Image.LANCZOS)
+            im.save(jpg, "JPEG", quality=78, optimize=True, progressive=True)
+    return str(mp4.relative_to(DOCS)), str(jpg.relative_to(DOCS))
+
+
+def video_html(name, root, caption, where):
+    mp4, poster = ensure_demo_video(name, where)
+    w, h = image_size(poster)
+    label = esc(short_summary(caption, 90) if caption else name)
+    cap = f"<figcaption>{inline(caption)}</figcaption>" if caption else ""
+    return (f'<figure class="vid"><video controls preload="none" playsinline poster="{root}{poster}" '
+            f'width="{w}" height="{h}" aria-label="{label}"><source src="{root}{mp4}" type="video/mp4">'
+            f'<a href="{root}{mp4}">Tải video mẫu</a></video>{cap}</figure>')
+
+
+def contact_html():
+    return (f'<p class="cta"><a class="btn" href="{MESSENGER}" target="_blank" rel="noopener">Nhắn tin qua Facebook</a>'
+            f'<a class="btn alt" href="{IG_DM}" target="_blank" rel="noopener">Nhắn tin qua Instagram</a></p>')
+
+
+def render_blocks(blocks, root, where):
+    """HTML for page_blocks(); a paragraph right after [[video: x]] becomes its caption and
+    consecutive videos share one row."""
+    out, i = [], 0
+    while i < len(blocks):
+        b = blocks[i]
+        if b[0] == "video":
+            figs = []
+            while i < len(blocks) and blocks[i][0] == "video":
+                cap = blocks[i + 1][1] if i + 1 < len(blocks) and blocks[i + 1][0] == "p" else ""
+                figs.append(video_html(blocks[i][1], root, cap, where))
+                i += 2 if cap else 1
+            out.append(f'<div class="vids">{"".join(figs)}</div>')
+            continue
+        if b[0] == "h2":
+            out.append(f"<h2>{inline(b[1])}</h2>")
+        elif b[0] == "p":
+            out.append(f"<p>{inline(b[1])}</p>")
+        elif b[0] in ("ul", "ol"):
+            out.append(f"<{b[0]}>" + "".join(f"<li>{inline(x)}</li>" for x in b[1]) + f"</{b[0]}>")
+        elif b[0] == "table":
+            head, rows = b[1]
+            num = lambda c: ' class="num"' if re.fullmatch(r"[\d.,]+(\s*[-–]\s*[\d.,]+)?", c) else ""
+            out.append('<div class="tbl"><table><thead><tr>' + "".join(f"<th>{inline(c)}</th>" for c in head)
+                       + "</tr></thead><tbody>"
+                       + "".join("<tr>" + "".join(f"<td{num(c)}>{inline(c)}</td>" for c in r) + "</tr>" for r in rows)
+                       + "</tbody></table></div>")
+        elif b[0] == "contact":
+            out.append(contact_html())
+        i += 1
+    return "\n".join(out)
+
+
+def price_offers(blocks):
+    """Offers (VND) from the first table with a 'Giá' column: first cell = name, '1.200.000' or a range."""
+    for b in blocks:
+        if b[0] != "table":
+            continue
+        head, rows = b[1]
+        col = next((i for i, h in enumerate(head) if re.search(r"\bgiá\b", h, re.I)), None)
+        if col is None:
+            continue
+        offers = []
+        for r in rows:
+            nums = [int(x.replace(".", "")) for x in re.findall(r"\d{1,3}(?:\.\d{3})+|\d+", r[col])]
+            if not nums:
+                continue
+            o = {"@type": "Offer", "itemOffered": {"@type": "Service", "name": strip_inline(r[0])}, "priceCurrency": "VND"}
+            if len(nums) == 1:
+                o["price"] = nums[0]
+            else:
+                o["priceSpecification"] = {"@type": "PriceSpecification", "minPrice": min(nums),
+                                           "maxPrice": max(nums), "priceCurrency": "VND"}
+            offers.append(o)
+        return offers
+    return []
+
+
+def load_md_page(path, taken):
+    meta, body = front_matter(path)
+    slug = meta.get("slug") or path.stem
+    if not re.fullmatch(r"[a-z0-9-]+", slug) or slug in taken:
+        sys.exit(f"{path}: slug {slug!r} invalid or already used")
+    for k in ("title", "description"):
+        if not meta.get(k):
+            sys.exit(f"{path}: missing '{k}'")
+    meta.update(slug=slug, src=path, date=valid_date(meta.get("date") or file_date(path), f"{path} date"),
+                h1=meta.get("h1") or re.sub(r"\s*\|\s*" + re.escape(SITE_NAME) + r"$", "", meta["title"]),
+                blocks=page_blocks(body, str(path)))
+    return meta
+
+
+def render_md_page(p):
+    root, url = "../", BASE_URL + p["slug"] + "/"
+    body = (f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}">Trang chủ</a></nav>\n'
+            f'<h1>{inline(p["h1"])}</h1>\n' + render_blocks(p["blocks"], root, str(p["src"])))
+    node = {"@id": url + "#page", "name": strip_inline(p["h1"]), "description": p["description"], "url": url,
+            "inLanguage": "vi"}
+    offers = price_offers(p["blocks"])
+    if offers:   # a price table makes it a Service with an OfferCatalog
+        node.update({"@type": "Service", "provider": {"@id": BASE_URL + "#org"},
+                     "areaServed": {"@type": "Country", "name": "Việt Nam"},
+                     "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Bảng giá", "itemListElement": offers}})
+        if any(b[0] == "contact" for b in p["blocks"]):
+            node["availableChannel"] = {"@type": "ServiceChannel", "serviceUrl": MESSENGER}
+    else:
+        node["@type"] = "WebPage"
+    ld = {"@context": "https://schema.org", "@graph": [node, org_ld()]}
+    return page(title=p["title"], description=p["description"], path=p["slug"] + "/", body=body, root=root,
+                og_image=ensure_home_og(), og_image_alt=SITE_NAME, ld=ld)
+
+
+def ensure_cover(item, where):
+    """Local cover file (relative to content/pages/) -> docs/img/sach/<film_slug>.jpg, max COVER_W wide."""
+    src = item["cover"]
+    if re.match(r"[a-z]+://", src):
+        sys.exit(f"{where}: cover must be a local file under content/pages/ (no hotlinking): {src}")
+    src = PAGES / src
+    if not src.exists():
+        sys.exit(f"{where}: missing cover {src}")
+    out = DOCS / "img" / "sach" / f"{item['film_slug']}.jpg"
+    if stale(out, src):
+        from PIL import Image
+        out.parent.mkdir(parents=True, exist_ok=True)
+        with Image.open(src) as im:
+            im = im.convert("RGB")
+            if im.width > COVER_W:
+                im = im.resize((COVER_W, round(im.height * COVER_W / im.width)), Image.LANCZOS)
+            im.save(out, "JPEG", quality=JPEG_Q, optimize=True, progressive=True)
+    return str(out.relative_to(DOCS))
+
+
+def load_sach(arts):
+    path = PAGES / "sach.json"
+    d = json.loads(path.read_text(encoding="utf-8"))
+    for k in ("title", "description", "intro", "disclosure", "items"):
+        if not d.get(k):
+            sys.exit(f"{path}: missing '{k}'")
+    seen = set()
+    for n, it in enumerate(d["items"], 1):
+        where = f"{path} item {n}"
+        for k in ("film_slug", "film_title", "book_title", "why", "links", "blog_url", "youtube_id"):
+            if not it.get(k):
+                sys.exit(f"{where}: missing '{k}'")
+        if it["film_slug"] not in arts or it["film_slug"] in seen:
+            sys.exit(f"{where}: film_slug {it['film_slug']!r} is not an article or is listed twice")
+        seen.add(it["film_slug"])
+        if it["blog_url"].strip("/") not in arts:
+            sys.exit(f"{where}: blog_url {it['blog_url']!r} is not an article on this site")
+        if not re.fullmatch(r"[A-Za-z0-9_-]{11}", it["youtube_id"]):
+            sys.exit(f"{where}: bad youtube_id {it['youtube_id']!r}")
+        for l in it["links"]:
+            if not (l.get("label") and re.match(r"https://", l.get("url", ""))):
+                sys.exit(f"{where}: each link needs a label and an https:// url")
+        it["cover_web"] = ensure_cover(it, where) if it.get("cover") else None
+    d["date"] = valid_date(d.get("date") or file_date(path), f"{path} date")
+    return d
+
+
+def render_sach(d):
+    root, url = "../", BASE_URL + "sach/"
+    disc = esc(d["disclosure"])
+    parts = [f'<nav class="crumbs" aria-label="Breadcrumb"><a href="{root}">Trang chủ</a></nav>',
+             f'<h1>{inline(d["title"])}</h1>', f'<p class="lead">{inline(d["intro"])}</p>',
+             f'<p class="aff">{disc}</p>']
+    books = []
+    for n, it in enumerate(d["items"], 1):
+        slug, title = it["film_slug"], strip_inline(it["book_title"])
+        if it["cover_web"]:
+            w, h = image_size(it["cover_web"])
+            cover = (f'<img class="cover" src="{root}{it["cover_web"]}" alt="Bìa sách {esc(title)}" width="{w}" '
+                     f'height="{h}" loading="lazy" decoding="async">')
+        else:
+            cover = f'<div class="cover txt" aria-hidden="true">{esc(title)}</div>'
+        byline = " · ".join(x for x in (it.get("author"), it.get("publisher")) if x)
+        btns = "".join(f'<a class="btn" href="{esc(l["url"])}" rel="sponsored nofollow noopener" target="_blank">'
+                       f'Xem trên {esc(l["label"])}</a>' for l in it["links"])
+        parts.append(
+            f'<section class="book" id="{slug}">{cover}<div>'
+            f'<h2>{inline(it["book_title"])}</h2>' + (f'<p class="by">{esc(byline)}</p>' if byline else "")
+            + f'<p>{inline(it["why"])}</p><p class="btns">{btns}</p><p class="disc">{disc}</p>'
+            f'<p class="from">Từ phim <em>{inline(it["film_title"])}</em>: <a href="{root}{slug}/">đọc bài viết</a> · '
+            f'<a href="https://www.youtube.com/watch?v={esc(it["youtube_id"])}" rel="noopener">xem video YouTube</a></p>'
+            '</div></section>')
+        book = {"@type": "Book", "name": title, "url": f"{url}#{slug}"}
+        if it.get("author"):
+            book["author"] = {"@type": "Person", "name": it["author"]}
+        if it.get("publisher"):
+            book["publisher"] = {"@type": "Organization", "name": it["publisher"]}
+        if it["cover_web"]:
+            book["image"] = BASE_URL + it["cover_web"]
+        books.append({"@type": "ListItem", "position": n, "item": book})
+    ld = {"@context": "https://schema.org", "@type": "ItemList", "@id": url + "#books",
+          "name": strip_inline(d["title"]), "url": url, "numberOfItems": len(books), "itemListElement": books}
+    return page(title=d["title"], description=d["description"], path="sach/", body="\n".join(parts), root=root,
+                og_image=ensure_home_og(), og_image_alt=SITE_NAME, ld=ld)
+
+
 # -------------------------------------------------------------------- build --
 def main():
     credits = load_credits()
@@ -628,6 +965,17 @@ def main():
         arts[s] = a
     DOCS.mkdir(exist_ok=True)
     ensure_logo()
+    taken = set(arts) | {"img", "video", "gioi-thieu", "sach"}
+    md_pages = [load_md_page(p, taken) for p in sorted(PAGES.glob("*.md"))]
+    if len({p["slug"] for p in md_pages}) != len(md_pages):
+        sys.exit(f"{PAGES}: two pages share a slug")
+    sach = load_sach(arts) if (PAGES / "sach.json").exists() else None
+    if sach:
+        EXTRA_LINKS.append(("sach/",) + MENU["sach"])
+        for it in sach["items"]:
+            arts[it["film_slug"]]["in_sach"] = True
+    for p in md_pages:
+        EXTRA_LINKS.append((p["slug"] + "/",) + MENU.get(p["slug"], (None, strip_inline(p["h1"]))))
     for a in arts.values():
         prepare_images(a, credits)
     for s, a in arts.items():
@@ -640,6 +988,14 @@ def main():
     (DOCS / "index.html").write_text(render_index(arts), encoding="utf-8")
     (DOCS / "gioi-thieu").mkdir(exist_ok=True)
     (DOCS / "gioi-thieu" / "index.html").write_text(render_about(), encoding="utf-8")
+    extra = []                                   # (url path, lastmod, html file) of the extra pages
+    if sach:
+        extra.append(("sach/", sach["date"], render_sach(sach)))
+    extra += [(p["slug"] + "/", p["date"], render_md_page(p)) for p in md_pages]
+    for u, _, doc in extra:
+        (DOCS / u).mkdir(exist_ok=True)
+        (DOCS / u / "index.html").write_text(doc, encoding="utf-8")
+        print(f"{u:22} {len(doc.encode()) // 1024:5d} KB html")
     (DOCS / "404.html").write_text(render_404(), encoding="utf-8")
     (DOCS / "style.css").write_text(CSS, encoding="utf-8")
     (DOCS / ".nojekyll").write_text("", encoding="utf-8")
@@ -648,7 +1004,8 @@ def main():
         (DOCS / "CNAME").write_text(host + "\n", encoding="utf-8")  # GitHub Pages custom domain
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8")
     newest = max(a["date"] for a in arts.values())
-    urls = [("", newest)] + [(f"{s}/", arts[s]["date"]) for s in slugs] + [("gioi-thieu/", DEFAULT_DATE)]
+    urls = ([("", newest)] + [(f"{s}/", arts[s]["date"]) for s in slugs] + [("gioi-thieu/", DEFAULT_DATE)]
+            + [(u, d) for u, d, _ in extra])
     (DOCS / "sitemap.xml").write_text(
         '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
         + "".join(f"  <url><loc>{esc(BASE_URL + u)}</loc><lastmod>{d}</lastmod></url>\n" for u, d in urls)
@@ -656,8 +1013,13 @@ def main():
     # drop images no longer referenced
     used = {a[k] for a in arts.values() for k in ("image", "thumb", "og")}
     used |= {f"img/{s}/{Path(b[1]).stem}.jpg" for s, a in arts.items() for b in a["blocks"] if b[0] == "img"}
+    used |= {it["cover_web"] for it in (sach["items"] if sach else []) if it["cover_web"]}
     for f in (DOCS / "img").glob("*/*.jpg"):
         if str(f.relative_to(DOCS)) not in used:
+            f.unlink()
+    vids = {b[1] for p in md_pages for b in p["blocks"] if b[0] == "video"}
+    for f in (DOCS / "video").glob("*") if (DOCS / "video").exists() else []:
+        if f.stem not in vids:
             f.unlink()
     print(f"built {len(arts)} articles into {DOCS}")
 
@@ -685,3 +1047,19 @@ if __name__ == "__main__":
 # Đoạn văn. *nghiêng*, **đậm**.
 #
 # ![Chú thích ảnh](ten-file-trong-assets.jpg)
+#
+# Extra page (content/pages/<slug>.md -> /<slug>/):
+# ---
+# title: Tiêu đề trang (| Phim và Đời Thật ở cuối được bỏ khỏi H1)
+# description: ≤160 ký tự
+# slug: (tuỳ chọn) mặc định = tên file
+# h1: (tuỳ chọn) / date: (tuỳ chọn) YYYY-MM-DD cho sitemap, mặc định = ngày sửa file
+# ---
+# ## Tiêu đề mục, đoạn văn, danh sách "- " hoặc "1. ", bảng |a|b| có dòng |---|---|.
+# [[video: hachiko]] trên một dòng riêng (chỉ DEMO_VIDEOS); đoạn văn ngay sau là chú thích.
+# [[contact]] = 2 nút nhắn tin Facebook Page / Instagram.
+# Bảng có cột "Giá" -> JSON-LD Service + OfferCatalog (VND).
+#
+# content/pages/sach.json -> /sach/: {title, description, intro, disclosure, date?, items: [{film_slug,
+# film_title, book_title, author, publisher, why, cover (file trong content/pages/ hoặc null), links: [{label,
+# url}], blog_url, youtube_id}]}
