@@ -4,7 +4,9 @@ video_id: UIsFGlpR_is
 summary: Một cô gái Ba Lan không được vào đại học ở quê nhà, làm gia sư để nuôi chị đi học, rồi trở thành người duy nhất đoạt giải Nobel ở hai ngành khoa học khác nhau. Câu chuyện có thật của Marie Curie đằng sau phim Radioactive: căn nhà kho thí nghiệm, nỗi mất mát năm 1906, những chiếc xe X-quang trong Thế chiến thứ nhất, và cái giá mà bà phải trả.
 film: Bài viết về phim *Radioactive* (2019), đạo diễn Marjane Satrapi. Có tiết lộ nội dung phim.
 affiliate_url: https://s.shopee.vn/1W18FdA6HI
-affiliate_label: "Danh nhân thế giới: Marie Curie" (NXB Kim Đồng)
+affiliate_label: "Danh nhân thế giới: Marie Curie" (NXB Kim Đồng, truyện tranh thiếu nhi) – mua trên Shopee
+affiliate2_url: https://shorten.asia/e4rN6dk8
+affiliate2_label: Cùng cuốn sách này – mua trên trang NXB Kim Đồng
 sources:
 - *Radioactive* (2019, đạo diễn Marjane Satrapi)
 - Tiểu sử Marie Curie (Nobel Prize Outreach, Musée Curie)

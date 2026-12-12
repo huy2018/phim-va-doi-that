@@ -516,6 +516,8 @@ def render_article(art, arts, credits):
         parts.append(
             f'<aside class="box"><h2>Sách liên quan</h2><p><a href="{esc(art["affiliate_url"])}" '
             f'rel="sponsored nofollow noopener" target="_blank">{inline(art["affiliate_label"])}</a></p>'
+            + (f'<p><a href="{esc(art["affiliate2_url"])}" rel="sponsored nofollow noopener" target="_blank">'
+               f'{inline(art["affiliate2_label"])}</a></p>' if art.get("affiliate2_url") else "") +
             f'<p class="disc">{esc(AFFILIATE_DISCLOSURE)}</p></aside>')
     srcs = "".join(f"<li>{inline(s)}</li>" for s in art.get("sources", []))
     parts.append(f'<section class="sources"><h2>Nguồn tham khảo</h2><ul>{srcs}</ul></section>')
@@ -674,6 +676,7 @@ if __name__ == "__main__":
 # film: (tuỳ chọn) dòng thông tin phim
 # affiliate_url: (tuỳ chọn)
 # affiliate_label: (tuỳ chọn)
+# affiliate2_url / affiliate2_label: (tuỳ chọn) liên kết thứ hai trong khối "Sách liên quan"
 # sources:
 # - nguồn 1
 # - nguồn 2

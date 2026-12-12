@@ -4,7 +4,9 @@ video_id: Hytg3gsNI9o
 summary: Năm 1925, giáo sư Ueno qua đời đột ngột và không bao giờ trở về ga Shibuya. Chú chó Akita của ông vẫn ra ga đợi mỗi chiều, gần mười năm. Câu chuyện có thật đằng sau Hachikō Monogatari (1987) và Hachi: A Dog's Tale (2009): bức tượng được dựng khi chú còn sống, bức tượng bị nấu chảy trong chiến tranh, và cuộc đoàn tụ bằng đồng năm 2015.
 film: Bài viết về phim *Hachi: A Dog's Tale* (2009), đạo diễn Lasse Hallström, làm lại từ phim Nhật *Hachikō Monogatari* (1987).
 affiliate_url: https://s.shopee.vn/5fqhDEH61o
-affiliate_label: "Hachiko – Chú chó đợi chờ (minh hoạ màu)" – Lluis Prats (NXB Kim Đồng)
+affiliate_label: "Hachiko – Chú chó đợi chờ (minh hoạ màu)" – Lluis Prats (NXB Kim Đồng, sách thiếu nhi) – mua trên Shopee
+affiliate2_url: https://shorten.asia/kBny7Y9f
+affiliate2_label: Cùng cuốn sách này – mua trên trang NXB Kim Đồng
 sources:
 - *Hachi: A Dog's Tale* (2009, đạo diễn Lasse Hallström) và *Hachikō Monogatari* (1987, Nhật Bản)
 - Tư liệu về Hachikō và giáo sư Hidesaburō Ueno (Đại học Tokyo, Bảo tàng Quốc gia về Tự nhiên và Khoa học, Wikipedia/Wikimedia Commons)
