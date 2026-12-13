@@ -73,6 +73,11 @@ DEMO_VIDEOS = ("hachiko", "ga-nghien-giay")   # own demos only; client videos ne
 POSTER_T, POSTER_W, COVER_W = 1.5, 540, 360   # poster frame time (s) and widths (px)
 MENU = {"sach": ("Sách", "Sách hay từ phim"), "dich-vu-video": (None, "Dịch vụ làm video")}  # (nav, footer)
 EXTRA_LINKS = []                              # (path, nav label|None, footer label); set by main()
+ADSENSE_PUB = "ca-pub-7410094686714291"
+ADSENSE_TAG = ('<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client='
+               + ADSENSE_PUB + '" crossorigin="anonymous"></script>')   # loader only; Auto ads stay off in the AdSense console
+ADS_TXT = "google.com, pub-7410094686714291, DIRECT, f08c47fec0942fa0\n"
+NO_ADS_PATHS = {"dich-vu-video/", "404.html"}   # service page and error page never load the ad script
 
 ALLOWED_LICENCE = re.compile(r"^(public domain.*|pdm.*|cc0.*|cc by \d(\.\d)?( [a-z]{2})?)$", re.I)
 
@@ -188,6 +193,8 @@ def page_blocks(body, where):
 def inline(text):
     """Escape, then **bold** and *italic*."""
     t = html.escape(text, quote=False)
+    t = re.sub(r"\[([^\]]+)\]\((https?://[^\s)]+)\)", r'<a href="\2" rel="noopener">\1</a>', t)
+    t = re.sub(r"\[([^\]]+)\]\((/[^\s)]*)\)", r'<a href="\2">\1</a>', t)
     t = re.sub(r"\*\*(.+?)\*\*", r"<strong>\1</strong>", t)
     t = re.sub(r"\*(.+?)\*", r"<em>\1</em>", t)
     return t
@@ -488,6 +495,8 @@ def page(*, title, description, path, body, root, og_image=None, og_image_alt=""
         head.append(f'<meta name="twitter:image" content="{esc(BASE_URL + og_image)}">')
     if extra_head:
         head.append(extra_head)
+    if path not in NO_ADS_PATHS:
+        head.append(ADSENSE_TAG)
     if ld:
         head.append(jsonld(ld))
     head_html = "\n".join(head)
@@ -714,8 +723,9 @@ giấy phép và đường dẫn tới trang gốc. Nhiều ảnh mang tính min
 <p>Một số bài có mục “Sách liên quan” với liên kết tiếp thị liên kết (affiliate). Nếu bạn mua qua liên kết đó,
 trang nhận một khoản hoa hồng nhỏ, giá bạn trả không đổi. Các liên kết này được đánh dấu rõ trong bài.</p>
 <h2>Quyền riêng tư</h2>
-<p>Trang không dùng công cụ phân tích, không đặt cookie và không tải mã JavaScript bên ngoài. Video nhúng dùng
-chế độ bảo mật nâng cao của YouTube (youtube-nocookie.com).</p>
+<p>Trang không yêu cầu đăng ký và không thu thập thông tin cá nhân. Một số trang hiển thị quảng cáo Google AdSense,
+nên Google và các đối tác có thể dùng cookie quảng cáo. Video nhúng dùng chế độ bảo mật nâng cao của YouTube
+(youtube-nocookie.com). Chi tiết ở trang <a href="../chinh-sach-quyen-rieng-tu/">Chính sách quyền riêng tư</a>.</p>
 <h2>Liên hệ</h2>
 <p>Góp ý, đính chính hoặc đề xuất phim: hãy để lại bình luận trên
 <a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Phim và Đời Thật</a>.</p>"""
@@ -1002,6 +1012,7 @@ def main():
     host = BASE_URL.split("//", 1)[1].strip("/")
     if "PLACEHOLDER" not in host and "github.io" not in host:
         (DOCS / "CNAME").write_text(host + "\n", encoding="utf-8")  # GitHub Pages custom domain
+    (DOCS / "ads.txt").write_text(ADS_TXT, encoding="utf-8")
     (DOCS / "robots.txt").write_text(f"User-agent: *\nAllow: /\n\nSitemap: {BASE_URL}sitemap.xml\n", encoding="utf-8")
     newest = max(a["date"] for a in arts.values())
     urls = ([("", newest)] + [(f"{s}/", arts[s]["date"]) for s in slugs] + [("gioi-thieu/", DEFAULT_DATE)]
