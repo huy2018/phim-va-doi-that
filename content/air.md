@@ -8,7 +8,7 @@ film: Bài viết về câu chuyện có thật đằng sau phim *Air* (2023, đ
 affiliate_url: https://s.shopee.vn/qlSuPxwG2
 affiliate_label: "Gã nghiện giày" – tự truyện của Phil Knight, nhà sáng lập Nike (NXB Trẻ) – mua trên Shopee
 affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2dhLW5naGllbi1naWF5LXR1LXRydXllbi1jdWEtbmhhLXNhbmctbGFwLW5pa2UtcDI0NTc4NzE4Ny5odG1s
-affiliate2_label: Cùng cuốn sách này – mua trên Tiki
+affiliate2_label: Sách liên quan – mua trên Tiki
 sources:
 - Nguồn gốc Nike: Wikipedia "Nike, Inc." và "Bill Bowerman" cùng nguồn trích dẫn (Blue Ribbon Sports lập ngày 25/1/1964, nhập giày Onitsuka Tiger; Nike, Inc. từ 30/5/1971; khuôn bánh quế 1970–1971, Moon Shoe 1972); hồi ký *Shoe Dog* của Phil Knight (2016)
 - Nike năm 1984 và hợp đồng với Jordan: Britannica "Nike Inc", Willamette Week (bài về Rob Strasser, 24/10/1984), ESPN ("How Nike landed Michael Jordan"), CBS Sports, phim tài liệu *The Last Dance* (ESPN, 2020), Wikipedia "Air Jordan" và "Air (2023 American film)"

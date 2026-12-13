@@ -6,7 +6,7 @@ film: Bài viết về phim *First Man* (2018), đạo diễn Damien Chazelle, d
 affiliate_url: https://s.shopee.vn/9pgGB0KCPu
 affiliate_label: "Neil Armstrong là ai?" (Bộ sách Chân dung những người làm thay đổi thế giới, sách thiếu nhi) – mua trên Shopee
 affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2JvLXNhY2gtY2hhbi1kdW5nLW5laWwtYXJtc3Ryb25nLWxhLWFpLXRhaS1iYW4tMjAyMi1wMTk4ODk4OTYyLmh0bWw%3D
-affiliate2_label: Cùng cuốn sách này – mua trên Tiki
+affiliate2_label: Sách liên quan – mua trên Tiki
 sources:
 - *First Man* (2018, đạo diễn Damien Chazelle), dựa trên tiểu sử *First Man* của James R. Hansen
 - Hồ sơ NASA về Gemini 8, Apollo 1 và Apollo 11

@@ -6,7 +6,7 @@ film: Review và bình luận tiếng Việt về câu chuyện có thật đằ
 affiliate_url: https://s.shopee.vn/1qeBnWNc35
 affiliate_label: "Winston Churchill" – Who? Chuyện kể về danh nhân thế giới (NXB Kim Đồng, sách thiếu nhi) – mua trên Shopee
 affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtd2hvLWNodXllbi1rZS12ZS1kYW5oLW5oYW4tdGhlLWdpb2ktd2luc3Rvbi1jaHVyY2hpbGwtcDI3MDc4OTAxMS5odG1s
-affiliate2_label: Cùng cuốn sách này – mua trên Tiki
+affiliate2_label: Sách liên quan – mua trên Tiki
 sources:
 - Biên bản Nội các Chiến tranh Anh, CAB 65/13; nhật ký Hugh Dalton và Halifax, theo các nguồn đối chiếu trong kịch bản.
 - International Churchill Society: May 28, 1940; We Shall Fight on the Beaches; Their Finest Hour.

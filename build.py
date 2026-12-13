@@ -44,8 +44,7 @@ DEFAULT_DATE = "2026-11-29"          # datePublished/dateModified/uploadDate unl
 DESC_MAX = 160
 LOGO_SRC = Path("/Users/firegroup/task_home_lab/business/youtube-automation/channel-profile/rebrand-20261207/avatar.png")  # PĐ brand kit (rename 7/12)
 LOGO_MAX, OG_W, OG_H, OG_Q, SITE_BG = 512, 1200, 630, 82, "#fbfaf7"
-AFFILIATE_DISCLOSURE = ("(Link tiếp thị liên kết: trang nhận một khoản hoa hồng nhỏ "
-                        "nếu bạn mua, giá không đổi.)")
+AFFILIATE_DISCLOSURE = "Link tiếp thị liên kết: kênh nhận hoa hồng nhỏ, giá không đổi"
 
 PLAYLISTS = [
     ("kinh-doanh", "Phim kinh doanh và đời thật", ["air", "the-founder", "tetris", "the-social-network", "catch-me-if-you-can"]),

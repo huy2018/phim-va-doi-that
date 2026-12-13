@@ -6,7 +6,7 @@ film: Bài viết về phim *The Theory of Everything* (2014), đạo diễn Jam
 affiliate_url: https://s.shopee.vn/3VmCdHCIex
 affiliate_label: "Lược sử thời gian (tái bản 2022)" – Stephen Hawking (NXB Trẻ) – mua trên Shopee
 affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtbHVvYy1zdS10aG9pLWdpYW4tc3RlcGhlbi1oYXdraW5nLXAxODc4Mjc0NDUuaHRtbA%3D%3D
-affiliate2_label: Cùng cuốn sách này – mua trên Tiki
+affiliate2_label: Sách liên quan – mua trên Tiki
 sources:
 - *The Theory of Everything* (2014, đạo diễn James Marsh), dựa trên hồi ký *Travelling to Infinity* của Jane Hawking
 - Tiểu sử Stephen Hawking

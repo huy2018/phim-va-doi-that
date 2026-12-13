@@ -6,7 +6,7 @@ film: Bài viết về phim tài liệu *Apollo 11* (2019), đạo diễn Todd D
 affiliate_url: https://s.shopee.vn/9pgGB0KCPu
 affiliate_label: "Neil Armstrong là ai?" (Bộ sách Chân dung những người làm thay đổi thế giới, sách thiếu nhi) – mua trên Shopee
 affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2JvLXNhY2gtY2hhbi1kdW5nLW5laWwtYXJtc3Ryb25nLWxhLWFpLXRhaS1iYW4tMjAyMi1wMTk4ODk4OTYyLmh0bWw%3D
-affiliate2_label: Cùng cuốn sách này – mua trên Tiki
+affiliate2_label: Sách liên quan – mua trên Tiki
 sources:
 - Phim tài liệu *Apollo 11* (2019, đạo diễn Todd Douglas Miller), dựng hoàn toàn từ tư liệu lưu trữ của NASA và Cục Lưu trữ Quốc gia Mỹ
 - Hồ sơ và bản ghi sứ mệnh Apollo 11 của NASA (Apollo 11 Mission Report, Apollo Lunar Surface Journal, Apollo Flight Journal)
