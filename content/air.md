@@ -6,7 +6,9 @@ uploaded: 2026-11-30
 summary: Năm 1984, Nike là hãng giày chạy bộ đang chững lại và đứng sau Converse, Adidas trên sân bóng rổ. Theo lời Sonny Vaccaro, ông thuyết phục hãng dồn gần hết ngân sách bóng rổ vào tân binh Michael Jordan, người còn thích Adidas hơn. Câu chuyện có thật đằng sau phim Air (2023): từ công ty Blue Ribbon Sports và chiếc khuôn bánh quế, hợp đồng có phần trăm doanh thu, vai trò của bà Deloris Jordan (phim và đời thật khác nhau ở đâu), chuyện 'đôi giày bị cấm' thật ra là đôi nào, và từ 3 triệu đô la kỳ vọng đến hàng tỉ đô la.
 film: Bài viết về câu chuyện có thật đằng sau phim *Air* (2023, đạo diễn Ben Affleck), bài mở đầu loạt Phim kinh doanh và đời thật. Bài kể sự kiện có thật; chỗ phim thay đổi hoặc còn tranh cãi được nói rõ. Bài viết không phải lời khuyên đầu tư.
 affiliate_url: https://s.shopee.vn/qlSuPxwG2
-affiliate_label: "Gã nghiện giày" – tự truyện của Phil Knight, nhà sáng lập Nike (NXB Trẻ)
+affiliate_label: "Gã nghiện giày" – tự truyện của Phil Knight, nhà sáng lập Nike (NXB Trẻ) – mua trên Shopee
+affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL2dhLW5naGllbi1naWF5LXR1LXRydXllbi1jdWEtbmhhLXNhbmctbGFwLW5pa2UtcDI0NTc4NzE4Ny5odG1s
+affiliate2_label: Cùng cuốn sách này – mua trên Tiki
 sources:
 - Nguồn gốc Nike: Wikipedia "Nike, Inc." và "Bill Bowerman" cùng nguồn trích dẫn (Blue Ribbon Sports lập ngày 25/1/1964, nhập giày Onitsuka Tiger; Nike, Inc. từ 30/5/1971; khuôn bánh quế 1970–1971, Moon Shoe 1972); hồi ký *Shoe Dog* của Phil Knight (2016)
 - Nike năm 1984 và hợp đồng với Jordan: Britannica "Nike Inc", Willamette Week (bài về Rob Strasser, 24/10/1984), ESPN ("How Nike landed Michael Jordan"), CBS Sports, phim tài liệu *The Last Dance* (ESPN, 2020), Wikipedia "Air Jordan" và "Air (2023 American film)"

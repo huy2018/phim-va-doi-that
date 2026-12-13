@@ -4,7 +4,9 @@ video_id: akvCQGgXaO4
 summary: Winston Churchill trở thành thủ tướng vì Lord Halifax từ chối chiếc ghế ấy, vậy mà chưa đầy ba tuần sau chính Halifax đề nghị nội các tìm hiểu khả năng nhờ Mussolini làm trung gian hoà bình với Hitler. Câu chuyện có thật đằng sau phim Darkest Hour (2017): sự sụp đổ của Neville Chamberlain sau cuộc tranh luận về Na Uy, ngày 10/5/1940, nội các chiến tranh năm người và cuộc tranh luận 26–28/5/1940, lời Churchill trước khoảng 25 bộ trưởng ngày 28/5, Dunkirk, diễn văn "chiến đấu trên các bãi biển" ngày 4/6 mà dân chúng chỉ nghe qua giọng phát thanh viên BBC, "giờ phút huy hoàng nhất" ngày 18/6, và những chỗ phim khác đời thật như cảnh đi tàu điện ngầm hư cấu.
 film: Review và bình luận tiếng Việt về câu chuyện có thật đằng sau phim Darkest Hour (2017), đạo diễn Joe Wright, biên kịch Anthony McCarten. Thuộc loạt Phim và đời thật.
 affiliate_url: https://s.shopee.vn/1qeBnWNc35
-affiliate_label: "Winston Churchill" – Who? Chuyện kể về danh nhân thế giới (NXB Kim Đồng)
+affiliate_label: "Winston Churchill" – Who? Chuyện kể về danh nhân thế giới (NXB Kim Đồng, sách thiếu nhi) – mua trên Shopee
+affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtd2hvLWNodXllbi1rZS12ZS1kYW5oLW5oYW4tdGhlLWdpb2ktd2luc3Rvbi1jaHVyY2hpbGwtcDI3MDc4OTAxMS5odG1s
+affiliate2_label: Cùng cuốn sách này – mua trên Tiki
 sources:
 - Biên bản Nội các Chiến tranh Anh, CAB 65/13; nhật ký Hugh Dalton và Halifax, theo các nguồn đối chiếu trong kịch bản.
 - International Churchill Society: May 28, 1940; We Shall Fight on the Beaches; Their Finest Hour.

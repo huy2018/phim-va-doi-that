@@ -6,7 +6,9 @@ uploaded: 2026-11-30
 summary: Năm 1948, hai anh em Richard và Maurice McDonald biến quán ăn ở San Bernardino thành một dây chuyền: 9 món, hamburger 15 xu. Năm 1954, ông bán máy pha sữa lắc Ray Kroc đến xem và xin làm đại diện nhượng quyền. Năm 1961, Kroc mua lại mọi quyền với giá 2,7 triệu đô la. Gia đình McDonald kể về một khoản phí hứa bằng cái bắt tay mà không có trong hợp đồng; quán đầu tiên phải đổi tên thành The Big M. Câu chuyện có thật đằng sau The Founder (2016).
 film: Bài viết về câu chuyện có thật đằng sau phim *The Founder* (*Nhà sáng lập*, 2016, đạo diễn John Lee Hancock). Bài kể sự kiện có thật; chỗ còn tranh cãi được nói rõ là lời kể của một bên. Bài viết không phải lời khuyên đầu tư.
 affiliate_url: https://s.shopee.vn/3qP4TxLArR
-affiliate_label: Sách về lịch sử McDonald's và Ray Kroc
+affiliate_label: Sách về lịch sử McDonald's và Ray Kroc – mua trên Shopee
+affiliate2_url: https://go.isclix.com/deep_link/v5/7133185991171077544/4348614231480407268?sub4=oneatweb&url_enc=aHR0cHM6Ly90aWtpLnZuL3NhY2gtbGljaC1zdS1tYWktdm9tLXZhbmctbWNkb25hbGQtcy1wMjE0OTUyNy5odG1s
+affiliate2_label: Lịch sử Mái vòm vàng McDonald's – mua trên Tiki
 sources:
 - Anh em Richard và Maurice McDonald, quán ở San Bernardino (1940), cuộc cải tổ năm 1948 (đóng cửa ba tháng, 9 món, hamburger 15 xu, Speedee Service System): lịch sử công ty McDonald's (corporate.mcdonalds.com "Our History", mcdonalds.com FAQ "When was McDonald's founded?"), Smithsonian Magazine, History.com (dẫn sách *McDonald's: Behind the Arches* của John F. Love), PBS SoCal "The Real McDonald's"
 - Ray Kroc, tám máy Multimixer (1954), quán Des Plaines 15/4/1955 (quán McDonald's thứ chín; bản dựng lại 1985, phá dỡ 2018), hợp đồng 1,9%/0,5%, Harry Sonneborn và Franchise Realty (1956), thương vụ 2,7 triệu đô la năm 1961, The Big M: Wikipedia "Ray Kroc", "Richard and Maurice McDonald", "History of McDonald's", "McDonald's No. 1 Store Museum" cùng nguồn trích dẫn; Fortune, Daily Herald, CBS News (2017–2018); tự truyện *Grinding It Out* (Ray Kroc, 1977)
