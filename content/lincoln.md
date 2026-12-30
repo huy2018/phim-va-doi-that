@@ -3,8 +3,6 @@ title: Lincoln — Tu chính án thứ mười ba và hai lá phiếu dư
 video_id: BXeJlDSevVI
 summary: Lincoln đã ký Tuyên ngôn Giải phóng Nô lệ từ năm 1863, vậy tại sao hai năm sau ông vẫn phải đi thuyết phục từng nghị sĩ? Câu chuyện có thật đằng sau phim Lincoln của Steven Spielberg: lần bỏ phiếu thất bại năm 1864, những lời hứa chức vụ cho các nghị sĩ sắp mãn nhiệm, lời nói nhún của Thaddeus Stevens, phái đoàn hoà bình của miền Nam, và chi tiết về bang Connecticut mà phim đã thay đổi.
 film: Bài viết về phim *Lincoln* (2012), đạo diễn Steven Spielberg, biên kịch Tony Kushner. Có tiết lộ nội dung phim.
-affiliate_url: https://s.shopee.vn/1gKYRxzJCP
-affiliate_label: "Danh nhân thế giới: Lincoln" (NXB Kim Đồng)
 sources:
 - *Lincoln* (2012, đạo diễn Steven Spielberg, biên kịch Tony Kushner, dựa một phần trên sách *Team of Rivals* của Doris Kearns Goodwin)
 - Hồ sơ Quốc hội Mỹ và Cục Lưu trữ Quốc gia Mỹ về Tu chính án thứ mười ba (Thượng viện thông qua 8/4/1864; Hạ viện bác 15/6/1864; Hạ viện thông qua 31/1/1865, 119–56; phê chuẩn 6/12/1865)

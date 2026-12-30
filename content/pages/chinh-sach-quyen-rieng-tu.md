@@ -1,6 +1,6 @@
 ---
 title: Chính sách quyền riêng tư | Phim và Đời Thật
-description: Cách blog Phim và Đời Thật dùng quảng cáo Google AdSense, cookie, liên kết tiếp thị và thông tin người đọc.
+description: Cách blog Phim và Đời Thật dùng quảng cáo Google AdSense, cookie và thông tin người đọc.
 slug: chinh-sach-quyen-rieng-tu
 date: 2026-12-13
 ---
@@ -18,10 +18,6 @@ Blog sử dụng Google AdSense để hiển thị quảng cáo. Các nhà cung 
 - Tắt cookie của bên thứ ba dùng cho quảng cáo: [www.aboutads.info](https://www.aboutads.info)
 
 Bạn cũng có thể chặn hoặc xoá cookie trong cài đặt trình duyệt. Khi đó quảng cáo vẫn có thể hiển thị nhưng thường sẽ không còn dựa trên lịch sử truy cập của bạn.
-
-## Liên kết tiếp thị (affiliate)
-
-Một số bài có liên kết tới sách hoặc sản phẩm (ví dụ Shopee). Nếu bạn mua qua liên kết đó, blog có thể nhận một khoản hoa hồng nhỏ. Giá bạn trả không thay đổi.
 
 ## Thông tin chúng tôi thu thập
 

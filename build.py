@@ -718,9 +718,6 @@ Creative Commons cho phép dùng lại (CC0, CC BY), chủ yếu lấy từ Wiki
 giấy phép và đường dẫn tới trang gốc. Nhiều ảnh mang tính minh hoạ và được ghi rõ như vậy.</p>
 <h2>Giọng đọc</h2>
 <p>Lời kể trong video là giọng đọc tổng hợp (text-to-speech), không phải giọng người thật.</p>
-<h2>Liên kết tiếp thị</h2>
-<p>Một số bài có mục “Sách liên quan” với liên kết tiếp thị liên kết (affiliate). Nếu bạn mua qua liên kết đó,
-trang nhận một khoản hoa hồng nhỏ, giá bạn trả không đổi. Các liên kết này được đánh dấu rõ trong bài.</p>
 <h2>Quyền riêng tư</h2>
 <p>Trang không yêu cầu đăng ký và không tự thu thập thông tin cá nhân. Một số trang hiển thị quảng cáo Google AdSense,
 nên Google và các đối tác có thể dùng cookie quảng cáo. Video nhúng dùng chế độ bảo mật nâng cao của YouTube
@@ -729,7 +726,7 @@ nên Google và các đối tác có thể dùng cookie quảng cáo. Video nhú
 <p>Góp ý, đính chính hoặc đề xuất phim: hãy để lại bình luận trên
 <a href="{YOUTUBE_CHANNEL}" rel="noopener">kênh YouTube Phim và Đời Thật</a>.</p>"""
     return page(title=f"Giới thiệu | {SITE_NAME}",
-                description="Kênh Phim và Đời Thật làm gì, nguồn ảnh, giọng đọc tổng hợp và công bố liên kết tiếp thị.",
+                description="Kênh Phim và Đời Thật làm gì, nguồn ảnh, giọng đọc tổng hợp và cách liên hệ.",
                 path="gioi-thieu/", body=body, root="../")
 
 
